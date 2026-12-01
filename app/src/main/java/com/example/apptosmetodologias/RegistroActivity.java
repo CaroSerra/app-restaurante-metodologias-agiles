@@ -14,6 +14,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+// REGISTRO
+
 public class RegistroActivity extends AppCompatActivity {
 
     private EditText etNombre, etApellido, etEmail, etPassword;
