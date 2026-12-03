@@ -4,9 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.PointF;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -41,10 +39,6 @@ import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.tabs.TabLayout;
 
 import org.maplibre.android.MapLibre;
-import org.maplibre.android.annotations.Icon;
-import org.maplibre.android.annotations.IconFactory;
-import org.maplibre.android.annotations.Marker;
-import org.maplibre.android.annotations.MarkerOptions;
 import org.maplibre.android.camera.CameraPosition;
 import org.maplibre.android.geometry.LatLng;
 import org.maplibre.android.maps.MapLibreMap;
@@ -52,6 +46,7 @@ import org.maplibre.android.maps.MapView;
 import org.maplibre.android.maps.OnMapReadyCallback;
 import org.maplibre.android.maps.Style;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class InicioActivity extends AppCompatActivity {
@@ -63,7 +58,7 @@ public class InicioActivity extends AppCompatActivity {
     private static final int MODO_DETALLE = 3;       // Busqueda/Restaurante Menu y Reseñas
 
     private EditText etBuscar;
-    private ImageButton btnPerfil, btnUbicacion, btnCancelarComparar;
+    private ImageButton btnPerfil, btnCancelarComparar;
     private LinearLayout btnComparar, btnFavoritos, bottomSheet, handle, llCabeceraComparar;
     private LinearLayout llMenu, llResenas, llPlatosMenu, llListaResenas;
     private TextView tvSeleccionados, tvPrecioMin, tvPrecioMax, tvMenuVacio, tvAnadirComentario;
@@ -82,6 +77,10 @@ public class InicioActivity extends AppCompatActivity {
     private Restaurante restauranteDetalle;
     private MapView mapView;
     private MapLibreMap mapLibreMap;
+    private FrameLayout mapContainer;
+    private final List<ImageButton> banderasMapa = new ArrayList<>();
+    private final List<Restaurante> restaurantesBandera = new ArrayList<>();
+    private int tamanoBanderaPx;
 
     // Abre Favoritos y, si el usuario toca uno, abre su detalle al volver
     private final ActivityResultLauncher<Intent> favoritosLauncher = registerForActivityResult(
@@ -114,6 +113,7 @@ public class InicioActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_inicio);
 
+        mapContainer = findViewById(R.id.mapContainer);
         mapView = findViewById(R.id.mapView);
         mapView.onCreate(savedInstanceState);
 
@@ -134,33 +134,24 @@ public class InicioActivity extends AppCompatActivity {
                                                 .build()
                                 );
 
-                                agregarMarcadoresRestaurantes();
+                                crearBanderasRestaurantes();
+
+                                mapLibreMap.addOnCameraMoveListener(
+                                        new MapLibreMap.OnCameraMoveListener() {
+                                            @Override
+                                            public void onCameraMove() {
+                                                actualizarPosicionesBanderas();
+                                            }
+                                        }
+                                );
                             }
                         }
                 );
-
-                mapLibreMap.setOnMarkerClickListener(new MapLibreMap.OnMarkerClickListener() {
-                    @Override
-                    public boolean onMarkerClick(@NonNull Marker marker) {
-                        for (int i = 0; i < DatosPrueba.getRestaurantes().size(); i++) {
-                            Restaurante restaurante = DatosPrueba.getRestaurantes().get(i);
-
-                            if (restaurante.getNombre().equals(marker.getTitle())) {
-                                behavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
-                                rvRestaurantes.smoothScrollToPosition(i);
-                                return true;
-                            }
-                        }
-
-                        return false;
-                    }
-                });
             }
         });
 
         etBuscar = findViewById(R.id.etBuscar);
         btnPerfil = findViewById(R.id.btnPerfil);
-        btnUbicacion = findViewById(R.id.btnUbicacion);
         btnComparar = findViewById(R.id.btnComparar);
         btnFavoritos = findViewById(R.id.btnFavoritos);
         bottomSheet = findViewById(R.id.bottomSheet);
@@ -320,21 +311,7 @@ public class InicioActivity extends AppCompatActivity {
         };
         btnPerfil.setOnClickListener(proximamenteListener);
 
-        // De momento este botón vuelve a centrar el mapa en Madrid.
-        // Más adelante se puede conectar a la ubicación real del dispositivo.
-        btnUbicacion.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (mapLibreMap != null) {
-                    mapLibreMap.setCameraPosition(
-                            new CameraPosition.Builder()
-                                    .target(new LatLng(40.4168, -3.7038))
-                                    .zoom(13.0)
-                                    .build()
-                    );
-                }
-            }
-        });
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -631,43 +608,78 @@ public class InicioActivity extends AppCompatActivity {
 
     // ==================== MAPA ====================
 
-    private void agregarMarcadoresRestaurantes() {
+    private void crearBanderasRestaurantes() {
+        // Elimina banderas anteriores por si el estilo del mapa se vuelve a cargar.
+        for (ImageButton bandera : banderasMapa) {
+            mapContainer.removeView(bandera);
+        }
+
+        banderasMapa.clear();
+        restaurantesBandera.clear();
+
+        tamanoBanderaPx =
+                (int) (40 * getResources().getDisplayMetrics().density);
+
+        List<Restaurante> restaurantes = DatosPrueba.getRestaurantes();
+
+        for (int i = 0; i < restaurantes.size(); i++) {
+            final int posicion = i;
+            final Restaurante restaurante = restaurantes.get(i);
+
+            ImageButton bandera = new ImageButton(this);
+
+            bandera.setImageResource(R.drawable.ic_bandera);
+            bandera.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            bandera.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            bandera.setPadding(4, 4, 4, 4);
+            bandera.setContentDescription(restaurante.getNombre());
+
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                    tamanoBanderaPx,
+                    tamanoBanderaPx
+            );
+
+            mapContainer.addView(bandera, params);
+
+            bandera.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    abrirDetalle(restaurante);
+                }
+            });
+
+            banderasMapa.add(bandera);
+            restaurantesBandera.add(restaurante);
+        }
+
+        // Espera a que MapView tenga tamaño antes de calcular coordenadas de pantalla.
+        mapView.post(new Runnable() {
+            @Override
+            public void run() {
+                actualizarPosicionesBanderas();
+            }
+        });
+    }
+
+    private void actualizarPosicionesBanderas() {
         if (mapLibreMap == null) {
             return;
         }
 
-        IconFactory iconFactory = IconFactory.getInstance(this);
-        Icon iconoBandera = iconFactory.defaultMarker();
+        for (int i = 0; i < banderasMapa.size(); i++) {
+            ImageButton bandera = banderasMapa.get(i);
+            Restaurante restaurante = restaurantesBandera.get(i);
 
-        Drawable banderaDrawable = ContextCompat.getDrawable(this, R.drawable.ic_bandera);
-
-        if (banderaDrawable != null) {
-            int tamano = (int) (40 * getResources().getDisplayMetrics().density);
-
-            Bitmap bitmap = Bitmap.createBitmap(
-                    tamano,
-                    tamano,
-                    Bitmap.Config.ARGB_8888
+            PointF punto = mapLibreMap.getProjection().toScreenLocation(
+                    new LatLng(
+                            restaurante.getLatitud(),
+                            restaurante.getLongitud()
+                    )
             );
 
-            Canvas canvas = new Canvas(bitmap);
-            banderaDrawable.setBounds(0, 0, tamano, tamano);
-            banderaDrawable.draw(canvas);
-
-            iconoBandera = iconFactory.fromBitmap(bitmap);
-        }
-
-        for (Restaurante restaurante : DatosPrueba.getRestaurantes()) {
-            mapLibreMap.addMarker(
-                    new MarkerOptions()
-                            .position(new LatLng(
-                                    restaurante.getLatitud(),
-                                    restaurante.getLongitud()
-                            ))
-                            .title(restaurante.getNombre())
-                            .snippet(restaurante.getDireccion())
-                            .icon(iconoBandera)
-            );
+            // Centra horizontalmente la bandera y deja la punta sobre la coordenada.
+            bandera.setX(punto.x - tamanoBanderaPx / 2f);
+            bandera.setY(punto.y - tamanoBanderaPx);
         }
     }
 

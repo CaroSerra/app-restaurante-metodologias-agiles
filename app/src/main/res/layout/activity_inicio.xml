@@ -19,16 +19,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <ImageButton
-            android:id="@+id/btnUbicacion"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_gravity="center"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_mi_ubicacion"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_ubicacion" />
-
     </FrameLayout>
 
     <!-- ===== PARTE SUPERIOR ===== -->
