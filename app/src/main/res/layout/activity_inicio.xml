@@ -8,59 +8,27 @@
     android:background="@color/map_background"
     tools:context=".InicioActivity">
 
-    <!-- ===== MAPA (provisional) ===== -->
+    <!-- ===== MAPA REAL ===== -->
     <FrameLayout
         android:id="@+id/mapContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/map_background">
+        android:layout_height="match_parent">
+
+        <org.maplibre.android.maps.MapView
+            android:id="@+id/mapView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <ImageButton
             android:id="@+id/btnUbicacion"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:layout_marginStart="158dp"
-            android:layout_marginTop="200dp"
+            android:layout_gravity="center"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_mi_ubicacion"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_ubicacion" />
 
-        <ImageButton
-            android:id="@+id/btnBandera1"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="263dp"
-            android:layout_marginTop="198dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_restaurante_mapa"
-            android:padding="6dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_bandera" />
-
-        <ImageButton
-            android:id="@+id/btnBandera2"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="80dp"
-            android:layout_marginTop="310dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_restaurante_mapa"
-            android:padding="6dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_bandera" />
-
-        <ImageButton
-            android:id="@+id/btnBandera3"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="272dp"
-            android:layout_marginTop="310dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/cd_restaurante_mapa"
-            android:padding="6dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_bandera" />
     </FrameLayout>
 
     <!-- ===== PARTE SUPERIOR ===== -->

@@ -13,9 +13,12 @@ public class Restaurante {
     private int platosAptos;
     private List<Plato> platos;
     private List<Resena> resenas;
+    private double latitud;
+    private double longitud;
 
     public Restaurante(int id, String nombre, String horario, String direccion, String dias,
-                       int valoracion, int platosAptos, List<Plato> platos, List<Resena> resenas) {
+                       int valoracion, int platosAptos, double latitud, double longitud,
+                       List<Plato> platos, List<Resena> resenas) {
         this.id = id;
         this.nombre = nombre;
         this.horario = horario;
@@ -25,6 +28,16 @@ public class Restaurante {
         this.platosAptos = platosAptos;
         this.platos = platos;
         this.resenas = resenas;
+        this.latitud = latitud;
+        this.longitud = longitud;
+    }
+
+    public double getLatitud() {
+        return latitud;
+    }
+
+    public double getLongitud() {
+        return longitud;
     }
 
     public int getId() { return id; }
