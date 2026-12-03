@@ -25,6 +25,10 @@
     <string name="error_email_invalido">Introduce un email válido</string>
     <string name="error_login">Email o contraseña incorrectos</string>
     <string name="proximamente">Próximamente</string>
+    <string name="registro_google">Registrarse con Google</string>
+    <string name="error_email_existente">Ya existe una cuenta con ese email</string>
+    <string name="error_google">No se pudo iniciar sesión con Google</string>
+    <string name="default_web_client_id">PEGA_AQUI_TU_ID_DE_CLIENTE_WEB.apps.googleusercontent.com</string>
 
     <!-- Inicio -->
     <string name="inicio_buscar_hint">Buscar...</string>

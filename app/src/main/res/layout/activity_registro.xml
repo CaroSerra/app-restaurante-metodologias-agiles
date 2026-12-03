@@ -82,8 +82,14 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegistrar"
             style="@style/Widget.App.Button.Primary"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="20dp"
             android:text="@string/registro_button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGoogleRegistro"
+            style="@style/Widget.App.Button.Primary"
+            android:layout_marginTop="16dp"
+            android:text="@string/registro_google" />
 
     </LinearLayout>
 </ScrollView>
