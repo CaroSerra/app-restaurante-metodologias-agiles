@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_continuar">Continuar</string>
+    <string name="onboarding_saltar">Saltar</string>
+    <string name="onboarding_terminar">Terminar</string>
+    <string name="onboarding_enviar">Enviar</string>
+
+    <string name="onboarding_mapa">Empezaremos con el mapa, donde se marcan los restaurantes que hay por tu zona. ¡Baja un poco!</string>
+    <string name="onboarding_restaurantes">Aquí se muestran los restaurantes marcados en el mapa. ¡Haz clic sobre uno de ellos!</string>
+    <string name="onboarding_detalle">Como puedes ver, ¡te muestra el menú y las reseñas! Ahora vamos a comparar.</string>
+    <string name="onboarding_comparar">Comparar restaurantes es tan fácil como darle clic a la balanza de arriba a la izquierda, ¡pruébalo!</string>
+    <string name="onboarding_seleccionar_dos">Ahora intenta seleccionar un par de restaurantes.</string>
+    <string name="onboarding_pulsar_comparar">Para que se realice la comparación, debe de pulsar el botón “Comparar” que hay arriba.</string>
+    <string name="onboarding_visualizacion">A continuación, puedes ver las opciones aptas que tienes, los platos y los precios.</string>
+    <string name="onboarding_reportar">Ahora, si necesitas reportar un restaurante, haz clic en el triángulo de la derecha.</string>
+    <string name="onboarding_form_reportar">¡Recuerda rellenar todos los campos e intenta ser preciso para poder mejorar!</string>
+    <string name="onboarding_estrellas">Haz clic en las estrellas dependiendo de cuánto te gustó, ¡eres libre de comentar!</string>
+    <string name="onboarding_form_resena">¡Recuerda que tú también puedes valorar a los restaurantes para ayudar a otros usuarios a elegir!</string>
+    <string name="onboarding_perfil">¿Quieres ver tus datos personales o tus favoritos? ¡Ve a tu perfil, arriba a la derecha!</string>
+    <string name="onboarding_alergenos">Si le das al “+” en alérgenos activos, podrás ver tu lista de alérgenos.</string>
+    <string name="onboarding_familia">Aquí también puedes desactivar o activar el “Modo Familiar”, además de añadir o quitar personas.</string>
+    <string name="onboarding_favoritos_final">Por último, aquí puedes ver tus favoritos. ¡Y ya has terminado! ¡Estupendo! ¡A comer!</string>
+
+    <string name="onboarding_restaurante_default">Restaurante La Plaza</string>
+
+    <string name="reportar_titulo">Reportar %1$s</string>
+    <string name="reportar_instruccion">Introduzca el aspecto a actualizar (por ej. horario de apertura, menú, precios…)</string>
+    <string name="reportar_aspecto_hint">Aspecto a actualizar</string>
+    <string name="reportar_detalles_hint">Detalles</string>
+
+    <string name="resena_etiqueta">Reseña:</string>
+    <string name="resena_onboarding_hint">Su opinión</string>
+
+    <string name="perfil_nombre_placeholder">Nombre Usuario</string>
+    <string name="perfil_correo_placeholder">Correo Usuario</string>
+    <string name="perfil_alergenos">Alérgenos activos +</string>
+    <string name="perfil_modo_familia">Modo Familia:</string>
+    <string name="perfil_editar">Editar perfil</string>
+</resources>
