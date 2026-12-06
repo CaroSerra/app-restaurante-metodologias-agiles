@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apt for Everyone</string>
+    <string name="login_title">Sign in</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_no_account">Don’t have an account? <b><u>Create one</u></b>.</string>
+    <string name="login_social_title">Or sign in with:</string>
+    <string name="login_button">Sign in</string>
+    <string name="cd_google">Sign in with Google</string>
+    <string name="cd_facebook">Sign in with Facebook</string>
+    <string name="cd_apple">Sign in with Apple</string>
+    <string name="cd_x">Sign in with X</string>
+    <string name="registro_title">Sign up</string>
+    <string name="registro_nombre_hint">First name</string>
+    <string name="registro_apellido_hint">Last name</string>
+    <string name="registro_button">Create account</string>
+    <string name="registro_ok">Your account has been created successfully!</string>
+    <string name="error_campos_vacios">Fill in all fields</string>
+    <string name="error_email_invalido">Enter a valid email address</string>
+    <string name="error_login">Incorrect email or password</string>
+    <string name="proximamente">Coming soon</string>
+    <string name="registro_google">Sign up with Google</string>
+    <string name="error_email_existente">An account with this email already exists</string>
+    <string name="error_google">Could not sign in with Google</string>
+    <string name="default_web_client_id">PEGA_AQUI_TU_ID_DE_CLIENTE_WEB.apps.googleusercontent.com</string>
+    <string name="inicio_buscar_hint">Search...</string>
+    <string name="inicio_comparar">Compare</string>
+    <string name="inicio_favoritos">Favorites</string>
+    <string name="cd_buscar">Search</string>
+    <string name="cd_perfil">Profile</string>
+    <string name="cd_mi_ubicacion">My location</string>
+    <string name="cd_restaurante_mapa">Restaurant on map</string>
+    <string name="cd_desplegar">Expand restaurant list</string>
+    <string name="cd_reportar">Report</string>
+    <string name="cd_favorito_add">Add to favorites</string>
+    <string name="comparar_button">Compare</string>
+    <string name="comparacion_instruccion">Select 2 restaurants</string>
+    <string name="comparacion_titulo">Comparison</string>
+    <string name="comparacion_maximo">You can only compare 2 restaurants</string>
+    <string name="platos_aptos">Number of suitable dishes</string>
+    <string name="cd_cerrar">Close</string>
+    <plurals name="restaurantes_seleccionados">
+        <item quantity="one">%d restaurant selected</item>
+        <item quantity="other">%d restaurants selected</item>
+    </plurals>
+    <string name="favoritos_titulo">Favorites</string>
+    <string name="favoritos_vacio">You don’t have any favorite restaurants yet</string>
+    <string name="favorito_anadido">Added to favorites</string>
+    <string name="favorito_eliminado">Removed from favorites</string>
+    <string name="favorito_resenas">Reviews:</string>
+    <string name="favorito_horario">Opening hours:</string>
+    <string name="cd_volver">Back</string>
+    <string name="cd_eliminar">Remove from favorites</string>
+    <string name="tab_menu">Menu</string>
+    <string name="tab_resenas">Reviews</string>
+    <string name="menu_vacio">There are no dishes in this price range</string>
+    <string name="resena_anadir"><u>Add comment</u></string>
+    <string name="resena_dialog_hint">Write your comment</string>
+    <string name="resena_publicar">Publish</string>
+    <string name="resena_publicada">Comment published</string>
+    <string name="resena_sin_puntuacion">Tap the stars to rate</string>
+    <string name="resena_sin_texto">Write a comment</string>
+    <string name="resena_anonimo">Anonymous</string>
+    <string name="cancelar">Cancel</string>
+    <string name="config_mi_perfil">My profile</string>
+    <string name="config_titulo">Settings</string>
+    <string name="config_accesibilidad">Accessibility</string>
+    <string name="config_idioma">Language</string>
+    <string name="config_notificaciones">Notifications</string>
+    <string name="config_privacidad">Privacy</string>
+    <string name="config_preguntas">Frequently asked questions</string>
+    <string name="config_onboarding">View the tutorial again</string>
+    <string name="config_ayuda">Help</string>
+    <string name="config_cerrar_sesion">Log out</string>
+    <string name="cd_editar_perfil">Edit profile</string>
+    <string name="idioma_titulo">App language</string>
+    <string name="idioma_espanol">Spanish</string>
+    <string name="idioma_ingles">English</string>
+    <string name="idioma_frances">French</string>
+    <string name="idioma_catalan">Catalan</string>
+    <string name="guardar">Save</string>
+    <string name="accesibilidad_texto_grande">Larger text</string>
+    <string name="accesibilidad_contraste">High contrast</string>
+    <string name="accesibilidad_guardada">Accessibility preferences saved</string>
+    <string name="notificaciones_descripcion">Turn app notifications on or off.</string>
+    <string name="activar">Enable</string>
+    <string name="desactivar">Disable</string>
+    <string name="notificaciones_activadas">Notifications enabled</string>
+    <string name="notificaciones_desactivadas">Notifications disabled</string>
+    <string name="privacidad_texto">The app uses your profile data to identify your session and display your information.
+
+Your session is stored on this device. Logging out ends the active session but does not delete your account.
+
+Do not share your password.</string>
+    <string name="entendido">Got it</string>
+    <string name="faq_perfil">How do I edit my profile?</string>
+    <string name="faq_favoritos">How do I save a restaurant as a favorite?</string>
+    <string name="faq_onboarding">How do I view the tutorial again?</string>
+    <string name="faq_sesion">How do I log out?</string>
+    <string name="faq_perfil_respuesta">Open My profile and use the edit option to update your details.</string>
+    <string name="faq_favoritos_respuesta">Open the restaurant page and tap the favorites icon.</string>
+    <string name="faq_onboarding_respuesta">Tap “View the tutorial again” to repeat the tutorial.</string>
+    <string name="faq_sesion_respuesta">Tap “Log out” and confirm. Your account will remain saved.</string>
+    <string name="volver">Back</string>
+    <string name="ayuda_texto">Need help?
+
+• To change your details, open My profile.
+• To learn how to use the app, view the tutorial again.
+• If something is not working, close and reopen the app.</string>
+    <string name="ver_faq">View FAQs</string>
+    <string name="cerrar_sesion_confirmacion">Are you sure you want to log out? Your account and saved data will not be deleted.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dato_rest_la_plaza">Restaurante La Plaza</string>
+    <string name="dato_rest_1899">Restaurante 1899</string>
+    <string name="dato_dir_paloma">Avenida de La Paloma</string>
+    <string name="dato_dir_recoletos">Calle Recoletos</string>
+    <string name="dato_dir_colmenar">Calle Colmenar</string>
+    <string name="dato_dias_lun_dom">De lunes a domingo.</string>
+    <string name="dato_dias_mar_dom">De martes a domingo.</string>
+    <string name="dato_dias_lun_sab">De lunes a sábado.</string>
+    <string name="dato_plato_salmon_curry">Salmón al curry</string>
+    <string name="dato_plato_trucha">Trucha</string>
+    <string name="dato_plato_arroz_leche">Arroz con leche</string>
+    <string name="dato_plato_tortilla">Tortilla de patata</string>
+    <string name="dato_plato_dorada">Dorada a la plancha</string>
+    <string name="dato_plato_bagre">Bagre frito</string>
+    <string name="dato_plato_salmon">Salmón</string>
+    <string name="dato_plato_croquetas">Croquetas caseras</string>
+    <string name="dato_plato_merluza">Merluza</string>
+    <string name="dato_plato_lubina">Lubina</string>
+    <string name="dato_plato_flan">Flan casero</string>
+    <string name="dato_resena_rapidez">Rapidez y buena comida.</string>
+    <string name="dato_resena_lento">Buen sitio, aunque algo lento.</string>
+    <string name="dato_resena_atencion">Muy buena atención.</string>
+</resources>

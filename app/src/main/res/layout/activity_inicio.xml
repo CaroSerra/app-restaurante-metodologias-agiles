@@ -57,14 +57,17 @@
                 android:textColorHint="@color/neutral_650"
                 android:textSize="16sp" />
 
-            <ImageButton
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/btnPerfil"
                 android:layout_width="38dp"
                 android:layout_height="38dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="@string/cd_perfil"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_perfil" />
+                android:src="@drawable/ic_perfil"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.Circular" />
         </LinearLayout>
 
         <FrameLayout
@@ -86,11 +89,19 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_comparar_circulo" />
+
+                <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:adjustViewBounds="true"
-                    android:contentDescription="@string/inicio_comparar"
-                    android:src="@drawable/ic_comparar" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/inicio_comparar"
+                    android:textColor="@color/black"
+                    android:textSize="17sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -105,11 +116,19 @@
                 android:orientation="vertical">
 
                 <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_favoritos_circulo" />
+
+                <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="70dp"
-                    android:adjustViewBounds="true"
-                    android:contentDescription="@string/inicio_favoritos"
-                    android:src="@drawable/ic_favoritos" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/inicio_favoritos"
+                    android:textColor="@color/black"
+                    android:textSize="17sp" />
             </LinearLayout>
         </FrameLayout>
     </LinearLayout>
@@ -306,11 +325,7 @@
                                 android:stepSize="1"
                                 android:valueFrom="1"
                                 android:valueTo="100"
-                                app:haloColor="@color/verde_450"
-                                app:labelBehavior="gone"
-                                app:thumbColor="@color/verde_950"
-                                app:trackColorActive="@color/verde_950"
-                                app:trackColorInactive="@color/neutral_250" />
+                                style="@style/Widget.App.Slider" />
 
                             <TextView
                                 android:id="@+id/tvPrecioMax"

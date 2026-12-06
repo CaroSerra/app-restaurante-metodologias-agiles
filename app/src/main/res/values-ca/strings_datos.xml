@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dato_rest_la_plaza">Restaurant La Plaza</string>
+    <string name="dato_rest_1899">Restaurant 1899</string>
+    <string name="dato_dir_paloma">Avinguda de La Paloma</string>
+    <string name="dato_dir_recoletos">Carrer Recoletos</string>
+    <string name="dato_dir_colmenar">Carrer Colmenar</string>
+    <string name="dato_dias_lun_dom">De dilluns a diumenge.</string>
+    <string name="dato_dias_mar_dom">De dimarts a diumenge.</string>
+    <string name="dato_dias_lun_sab">De dilluns a dissabte.</string>
+    <string name="dato_plato_salmon_curry">Salmó al curri</string>
+    <string name="dato_plato_trucha">Truita</string>
+    <string name="dato_plato_arroz_leche">Arròs amb llet</string>
+    <string name="dato_plato_tortilla">Truita de patates</string>
+    <string name="dato_plato_dorada">Orada a la planxa</string>
+    <string name="dato_plato_bagre">Silur fregit</string>
+    <string name="dato_plato_salmon">Salmó</string>
+    <string name="dato_plato_croquetas">Croquetes casolanes</string>
+    <string name="dato_plato_merluza">Lluç</string>
+    <string name="dato_plato_lubina">Llobarro</string>
+    <string name="dato_plato_flan">Flam casolà</string>
+    <string name="dato_resena_rapidez">Rapidesa i bon menjar.</string>
+    <string name="dato_resena_lento">Bon lloc, tot i que una mica lent.</string>
+    <string name="dato_resena_atencion">Molt bona atenció.</string>
+</resources>

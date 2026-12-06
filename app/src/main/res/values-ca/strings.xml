@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apte per a tothom</string>
+    <string name="login_title">Inici de sessió</string>
+    <string name="login_email_hint">Correu electrònic</string>
+    <string name="login_password_hint">Contrasenya</string>
+    <string name="login_no_account">No tens compte? <b><u>Crea’n un</u></b>.</string>
+    <string name="login_social_title">O inicia sessió amb:</string>
+    <string name="login_button">Inicia sessió</string>
+    <string name="cd_google">Inicia sessió amb Google</string>
+    <string name="cd_facebook">Inicia sessió amb Facebook</string>
+    <string name="cd_apple">Inicia sessió amb Apple</string>
+    <string name="cd_x">Inicia sessió amb X</string>
+    <string name="registro_title">Registre</string>
+    <string name="registro_nombre_hint">Nom</string>
+    <string name="registro_apellido_hint">Cognoms</string>
+    <string name="registro_button">Registrar-se</string>
+    <string name="registro_ok">El teu compte s’ha creat correctament!</string>
+    <string name="error_campos_vacios">Omple tots els camps</string>
+    <string name="error_email_invalido">Introdueix un correu electrònic vàlid</string>
+    <string name="error_login">Correu electrònic o contrasenya incorrectes</string>
+    <string name="proximamente">Pròximament</string>
+    <string name="registro_google">Registrar-se amb Google</string>
+    <string name="error_email_existente">Ja existeix un compte amb aquest correu electrònic</string>
+    <string name="error_google">No s’ha pogut iniciar sessió amb Google</string>
+    <string name="default_web_client_id">PEGA_AQUI_TU_ID_DE_CLIENTE_WEB.apps.googleusercontent.com</string>
+    <string name="inicio_buscar_hint">Cerca...</string>
+    <string name="inicio_comparar">Comparar</string>
+    <string name="inicio_favoritos">Preferits</string>
+    <string name="cd_buscar">Cerca</string>
+    <string name="cd_perfil">Perfil</string>
+    <string name="cd_mi_ubicacion">La meva ubicació</string>
+    <string name="cd_restaurante_mapa">Restaurant al mapa</string>
+    <string name="cd_desplegar">Desplega la llista de restaurants</string>
+    <string name="cd_reportar">Informar</string>
+    <string name="cd_favorito_add">Afegir als preferits</string>
+    <string name="comparar_button">Comparar</string>
+    <string name="comparacion_instruccion">Selecciona 2 restaurants</string>
+    <string name="comparacion_titulo">Comparació</string>
+    <string name="comparacion_maximo">Només pots comparar 2 restaurants</string>
+    <string name="platos_aptos">Nombre de plats aptes</string>
+    <string name="cd_cerrar">Tancar</string>
+    <plurals name="restaurantes_seleccionados">
+        <item quantity="one">%d restaurant seleccionat</item>
+        <item quantity="other">%d restaurants seleccionats</item>
+    </plurals>
+    <string name="favoritos_titulo">Preferits</string>
+    <string name="favoritos_vacio">Encara no tens restaurants preferits</string>
+    <string name="favorito_anadido">Afegit als preferits</string>
+    <string name="favorito_eliminado">Eliminat dels preferits</string>
+    <string name="favorito_resenas">Ressenyes:</string>
+    <string name="favorito_horario">Horari:</string>
+    <string name="cd_volver">Tornar</string>
+    <string name="cd_eliminar">Eliminar dels preferits</string>
+    <string name="tab_menu">Menú</string>
+    <string name="tab_resenas">Ressenyes</string>
+    <string name="menu_vacio">No hi ha plats en aquest interval de preus</string>
+    <string name="resena_anadir"><u>Afegir comentari</u></string>
+    <string name="resena_dialog_hint">Escriu el teu comentari</string>
+    <string name="resena_publicar">Publicar</string>
+    <string name="resena_publicada">Comentari publicat</string>
+    <string name="resena_sin_puntuacion">Toca les estrelles per puntuar</string>
+    <string name="resena_sin_texto">Escriu un comentari</string>
+    <string name="resena_anonimo">Anònim</string>
+    <string name="cancelar">Cancel·lar</string>
+    <string name="config_mi_perfil">El meu perfil</string>
+    <string name="config_titulo">Configuració</string>
+    <string name="config_accesibilidad">Accessibilitat</string>
+    <string name="config_idioma">Idioma</string>
+    <string name="config_notificaciones">Notificacions</string>
+    <string name="config_privacidad">Privacitat</string>
+    <string name="config_preguntas">Preguntes freqüents</string>
+    <string name="config_onboarding">Torna a veure el tutorial</string>
+    <string name="config_ayuda">Ajuda</string>
+    <string name="config_cerrar_sesion">Tancar sessió</string>
+    <string name="cd_editar_perfil">Editar perfil</string>
+    <string name="idioma_titulo">Idioma de l’aplicació</string>
+    <string name="idioma_espanol">Castellà</string>
+    <string name="idioma_ingles">Anglès</string>
+    <string name="idioma_frances">Francès</string>
+    <string name="idioma_catalan">Català</string>
+    <string name="guardar">Desar</string>
+    <string name="accesibilidad_texto_grande">Text més gran</string>
+    <string name="accesibilidad_contraste">Contrast alt</string>
+    <string name="accesibilidad_guardada">Preferències d’accessibilitat desades</string>
+    <string name="notificaciones_descripcion">Activa o desactiva les notificacions de l’aplicació.</string>
+    <string name="activar">Activar</string>
+    <string name="desactivar">Desactivar</string>
+    <string name="notificaciones_activadas">Notificacions activades</string>
+    <string name="notificaciones_desactivadas">Notificacions desactivades</string>
+    <string name="privacidad_texto">L’aplicació utilitza les dades del teu perfil per identificar la sessió i mostrar la teva informació.
+
+La sessió es desa en aquest dispositiu. En tancar la sessió, s’elimina la sessió activa, però no el compte.
+
+No comparteixis la contrasenya.</string>
+    <string name="entendido">Entesos</string>
+    <string name="faq_perfil">Com edito el meu perfil?</string>
+    <string name="faq_favoritos">Com deso un restaurant com a preferit?</string>
+    <string name="faq_onboarding">Com torno a veure el tutorial?</string>
+    <string name="faq_sesion">Com tanco la sessió?</string>
+    <string name="faq_perfil_respuesta">Entra a El meu perfil i utilitza l’opció d’edició per actualitzar les dades.</string>
+    <string name="faq_favoritos_respuesta">Obre la fitxa del restaurant i prem la icona de preferits.</string>
+    <string name="faq_onboarding_respuesta">Prem «Torna a veure el tutorial» per repetir-lo.</string>
+    <string name="faq_sesion_respuesta">Prem «Tancar sessió» i confirma-ho. El compte continuarà desat.</string>
+    <string name="volver">Tornar</string>
+    <string name="ayuda_texto">Necessites ajuda?
+
+• Per canviar les dades, entra a El meu perfil.
+• Per aprendre a utilitzar l’aplicació, torna a veure el tutorial.
+• Si alguna cosa no funciona, tanca i torna a obrir l’aplicació.</string>
+    <string name="ver_faq">Veure preguntes freqüents</string>
+    <string name="cerrar_sesion_confirmacion">Segur que vols tancar la sessió? El compte i les dades desades no s’eliminaran.</string>
+</resources>

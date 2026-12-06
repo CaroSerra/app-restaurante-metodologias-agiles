@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_continuar">Continuar</string>
+    <string name="onboarding_saltar">Saltar</string>
+    <string name="onboarding_terminar">Acabar</string>
+    <string name="onboarding_enviar">Enviar</string>
+    <string name="onboarding_mapa">Començarem amb el mapa, on es marquen els restaurants que hi ha per la teva zona. Baixa una mica!</string>
+    <string name="onboarding_restaurantes">Aquí es mostren els restaurants marcats al mapa. Fes clic sobre un d\'ells!</string>
+    <string name="onboarding_detalle">Com pots veure, et mostra el menú i les ressenyes! Ara anem a comparar.</string>
+    <string name="onboarding_comparar">Comparar restaurants és tan fàcil com fer clic a la balança de dalt a l\'esquerra. Prova-ho!</string>
+    <string name="onboarding_seleccionar_dos">Ara intenta seleccionar un parell de restaurants.</string>
+    <string name="onboarding_pulsar_comparar">Perquè es faci la comparació, has de prémer el botó “Comparar” que hi ha a dalt.</string>
+    <string name="onboarding_visualizacion">A continuació, pots veure les opcions aptes que tens, els plats i els preus.</string>
+    <string name="onboarding_reportar">Ara, si necessites reportar un restaurant, fes clic al triangle de la dreta.</string>
+    <string name="onboarding_form_reportar">Recorda omplir tots els camps i intenta ser precís per poder millorar!</string>
+    <string name="onboarding_estrellas">Fes clic a les estrelles segons quant t\'ha agradat. Ets lliure de comentar!</string>
+    <string name="onboarding_form_resena">Recorda que tu també pots valorar els restaurants per ajudar altres usuaris a triar!</string>
+    <string name="onboarding_perfil">Vols veure les teves dades personals o els teus preferits? Ves al teu perfil, a dalt a la dreta!</string>
+    <string name="onboarding_alergenos">Si cliques al “+” d\'al·lèrgens actius, podràs veure la teva llista d\'al·lèrgens.</string>
+    <string name="onboarding_familia">Aquí també pots desactivar o activar el “Mode Familiar”, a més d\'afegir o treure persones.</string>
+    <string name="onboarding_favoritos_final">Finalment, aquí pots veure els teus preferits. I ja has acabat! Estupend! A menjar!</string>
+    <string name="onboarding_restaurante_default">Restaurant La Plaza</string>
+    <string name="reportar_titulo">Reportar %1$s</string>
+    <string name="reportar_instruccion">Introdueix l\'aspecte a actualitzar (p. ex. horari d\'obertura, menú, preus…)</string>
+    <string name="reportar_aspecto_hint">Aspecte a actualitzar</string>
+    <string name="reportar_detalles_hint">Detalls</string>
+    <string name="resena_etiqueta">Ressenya:</string>
+    <string name="resena_onboarding_hint">La teva opinió</string>
+    <string name="perfil_nombre_placeholder">Nom d\'usuari</string>
+    <string name="perfil_correo_placeholder">Correu d\'usuari</string>
+    <string name="perfil_alergenos">Al·lèrgens actius +</string>
+    <string name="perfil_modo_familia">Mode Família:</string>
+    <string name="perfil_editar">Edita el perfil</string>
+</resources>

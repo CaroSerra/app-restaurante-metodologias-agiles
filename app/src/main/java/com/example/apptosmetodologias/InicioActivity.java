@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.tabs.TabLayout;
 
@@ -58,7 +59,8 @@ public class InicioActivity extends AppCompatActivity {
     private static final int MODO_DETALLE = 3;       // Busqueda/Restaurante Menu y Reseñas
 
     private EditText etBuscar;
-    private ImageButton btnPerfil, btnCancelarComparar;
+    private ImageButton btnCancelarComparar;
+    private ShapeableImageView btnPerfil;
     private LinearLayout btnComparar, btnFavoritos, bottomSheet, handle, llCabeceraComparar;
     private LinearLayout llMenu, llResenas, llPlatosMenu, llListaResenas;
     private TextView tvSeleccionados, tvPrecioMin, tvPrecioMax, tvMenuVacio, tvAnadirComentario;
@@ -309,7 +311,9 @@ public class InicioActivity extends AppCompatActivity {
                 Toast.makeText(InicioActivity.this, R.string.proximamente, Toast.LENGTH_SHORT).show();
             }
         };
-        btnPerfil.setOnClickListener(proximamenteListener);
+        // El acceso al avatar abre el mismo perfil disponible desde Configuración.
+        btnPerfil.setOnClickListener(v ->
+                startActivity(new Intent(InicioActivity.this, ConfiguracionActivity.class)));
 
 
 
@@ -454,8 +458,8 @@ public class InicioActivity extends AppCompatActivity {
         TextView tvPlatosAptos = vista.findViewById(R.id.tvCompPlatosAptos);
         LinearLayout llPlatos = vista.findViewById(R.id.llCompPlatos);
 
-        tvNombre.setText(restaurante.getNombre());
-        tvHorario.setText(restaurante.getHorarioDireccion());
+        tvNombre.setText(Traducciones.t(this, restaurante.getNombre()));
+        tvHorario.setText(Traducciones.horarioDireccion(this, restaurante));
         tvValoracion.setText(restaurante.getEstrellas());
         tvPlatosAptos.setText(String.valueOf(restaurante.getPlatosAptos()));
 
@@ -477,8 +481,8 @@ public class InicioActivity extends AppCompatActivity {
         ImageButton btnFavorito = vista.findViewById(R.id.btnFavorito);
         ImageButton btnReportar = vista.findViewById(R.id.btnReportar);
 
-        tvNombre.setText(restaurante.getNombre());
-        tvHorarioDireccion.setText(restaurante.getHorarioDireccion());
+        tvNombre.setText(Traducciones.t(this, restaurante.getNombre()));
+        tvHorarioDireccion.setText(Traducciones.horarioDireccion(this, restaurante));
         tvValoracion.setText(restaurante.getEstrellas());
         btnFavorito.setAlpha(FavoritosHelper.esFavorito(this, restaurante.getId()) ? 1f : 0.4f);
 
@@ -533,7 +537,7 @@ public class InicioActivity extends AppCompatActivity {
             TextView tvComentario = vista.findViewById(R.id.tvResenaComentario);
             tvAutor.setText(resena.getAutor());
             tvValoracion.setText(Restaurante.estrellas(resena.getValoracion()));
-            tvComentario.setText(resena.getComentario());
+            tvComentario.setText(Traducciones.t(this, resena.getComentario()));
             llListaResenas.addView(vista);
         }
     }
@@ -545,7 +549,7 @@ public class InicioActivity extends AppCompatActivity {
         TextView tvPlatoPrecio = vista.findViewById(R.id.tvPlatoPrecio);
         ImageView ivAlergeno = vista.findViewById(R.id.ivPlatoAlergeno);
 
-        tvPlatoNombre.setText(plato.getNombre());
+        tvPlatoNombre.setText(Traducciones.t(this, plato.getNombre()));
         tvPlatoPrecio.setText(plato.getPrecio() + " €");
         if (plato.getIconoAlergeno() != 0) {
             ivAlergeno.setImageResource(plato.getIconoAlergeno());
@@ -594,16 +598,24 @@ public class InicioActivity extends AppCompatActivity {
 
     // A partir de lo guardado en el registro
     private String nombreAutor() {
-        SharedPreferences prefs = getSharedPreferences("datos", MODE_PRIVATE);
-        String nombre = prefs.getString("nombre", "");
-        String apellido = prefs.getString("apellido", "");
+        org.json.JSONObject usuario = UsuariosHelper.getUsuarioSesion(this);
+
+        if (usuario == null) {
+            return getString(R.string.resena_anonimo);
+        }
+
+        String nombre = usuario.optString("nombre", "").trim();
+        String apellido = usuario.optString("apellido", "").trim();
+
         if (nombre.isEmpty()) {
             return getString(R.string.resena_anonimo);
         }
-        if (apellido.isEmpty()) {
-            return nombre;
+
+        if (!apellido.isEmpty()) {
+            return nombre + " " + apellido.charAt(0) + ".";
         }
-        return nombre + " " + apellido.charAt(0) + ".";
+
+        return nombre;
     }
 
     // ==================== MAPA ====================
@@ -632,7 +644,7 @@ public class InicioActivity extends AppCompatActivity {
             bandera.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             bandera.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             bandera.setPadding(4, 4, 4, 4);
-            bandera.setContentDescription(restaurante.getNombre());
+            bandera.setContentDescription(Traducciones.t(this, restaurante.getNombre()));
 
             FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                     tamanoBanderaPx,
@@ -695,6 +707,7 @@ public class InicioActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         mapView.onResume();
+        PerfilFoto.aplicar(this, btnPerfil, 0, R.drawable.ic_perfil); // sin aro verde en la barra del mapa
     }
 
     @Override

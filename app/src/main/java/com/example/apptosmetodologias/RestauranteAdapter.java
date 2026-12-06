@@ -56,8 +56,8 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Restaurante restaurante = listaRestaurantes.get(position);
 
-        holder.tvNombre.setText(restaurante.getNombre());
-        holder.tvHorarioDireccion.setText(restaurante.getHorarioDireccion());
+        holder.tvNombre.setText(Traducciones.t(holder.itemView.getContext(), restaurante.getNombre()));
+        holder.tvHorarioDireccion.setText(Traducciones.horarioDireccion(holder.itemView.getContext(), restaurante));
         holder.tvValoracion.setText(restaurante.getEstrellas());
 
         if (seleccionados.contains(restaurante)) {

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dato_rest_la_plaza">La Plaza Restaurant</string>
+    <string name="dato_rest_1899">1899 Restaurant</string>
+    <string name="dato_dir_paloma">La Paloma Avenue</string>
+    <string name="dato_dir_recoletos">Recoletos Street</string>
+    <string name="dato_dir_colmenar">Colmenar Street</string>
+    <string name="dato_dias_lun_dom">Monday to Sunday.</string>
+    <string name="dato_dias_mar_dom">Tuesday to Sunday.</string>
+    <string name="dato_dias_lun_sab">Monday to Saturday.</string>
+    <string name="dato_plato_salmon_curry">Curry salmon</string>
+    <string name="dato_plato_trucha">Trout</string>
+    <string name="dato_plato_arroz_leche">Rice pudding</string>
+    <string name="dato_plato_tortilla">Spanish omelette</string>
+    <string name="dato_plato_dorada">Grilled sea bream</string>
+    <string name="dato_plato_bagre">Fried catfish</string>
+    <string name="dato_plato_salmon">Salmon</string>
+    <string name="dato_plato_croquetas">Homemade croquettes</string>
+    <string name="dato_plato_merluza">Hake</string>
+    <string name="dato_plato_lubina">Sea bass</string>
+    <string name="dato_plato_flan">Homemade flan</string>
+    <string name="dato_resena_rapidez">Fast service and good food.</string>
+    <string name="dato_resena_lento">Nice place, although a bit slow.</string>
+    <string name="dato_resena_atencion">Very good service.</string>
+</resources>

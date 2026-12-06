@@ -93,14 +93,34 @@ public class UsuariosHelper {
         return prefs(c).getString(KEY_ULTIMO_EMAIL, "");
     }
 
+    /** Devuelve los datos completos del usuario asociado a la sesión activa. */
+    public static JSONObject getUsuarioSesion(Context c) {
+        String email = getSesionEmail(c);
+
+        if (email == null || email.trim().isEmpty()) {
+            return null;
+        }
+
+        return buscar(leer(c), email.trim().toLowerCase());
+    }
+
+    /** Cierra la sesión sin borrar las cuentas registradas ni el email de acceso. */
+    public static void cerrarSesion(Context c) {
+        prefs(c).edit().remove(KEY_SESION).apply();
+    }
+
+
     /** Pasa el usuario único de la versión anterior (clave "password") a la lista. */
     public static void migrarUsuarioAntiguo(Context c) {
         SharedPreferences p = prefs(c);
         if (!p.contains("password")) return;
         String email = p.getString("email", "");
         if (!email.isEmpty()) {
-            registrar(c, p.getString("nombre", ""), p.getString("apellido", ""),
+            boolean migrado = registrar(c, p.getString("nombre", ""), p.getString("apellido", ""),
                     email, p.getString("password", ""), "local");
+            // La versión antigua no guardaba una clave de sesión: conserva el acceso
+            // al perfil del usuario que ya estaba registrado en el dispositivo.
+            if (migrado || existe(c, email)) iniciarSesion(c, email);
         }
         p.edit().remove("password").remove("nombre").remove("apellido").apply();
     }

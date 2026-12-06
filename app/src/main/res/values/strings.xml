@@ -76,4 +76,55 @@
     <string name="resena_sin_texto">Escribe un comentario</string>
     <string name="resena_anonimo">Anónimo</string>
     <string name="cancelar">Cancelar</string>
+
+    <!-- Configuración y perfil -->
+    <string name="config_mi_perfil">Mi perfil</string>
+    <string name="config_titulo">Configuración</string>
+    <string name="config_accesibilidad">Accesibilidad</string>
+    <string name="config_idioma">Idioma</string>
+    <string name="config_notificaciones">Notificaciones</string>
+    <string name="config_privacidad">Privacidad</string>
+    <string name="config_preguntas">Preguntas frecuentes</string>
+    <string name="config_onboarding">Volver a ver el onboarding</string>
+    <string name="config_ayuda">Ayuda</string>
+    <string name="config_cerrar_sesion">Cerrar sesión</string>
+    <string name="cd_editar_perfil">Editar perfil</string>
+
+
+    <string name="idioma_titulo">Idioma de la aplicación</string>
+    <string name="idioma_espanol">Español</string>
+    <string name="idioma_ingles">Inglés</string>
+    <string name="idioma_frances">Francés</string>
+    <string name="idioma_catalan">Catalán</string>
+    <string name="guardar">Guardar</string>
+    <string name="accesibilidad_texto_grande">Texto más grande</string>
+    <string name="accesibilidad_contraste">Alto contraste</string>
+    <string name="accesibilidad_guardada">Preferencias de accesibilidad guardadas</string>
+    <string name="notificaciones_descripcion">Activa o desactiva las notificaciones de la aplicación.</string>
+    <string name="activar">Activar</string>
+    <string name="desactivar">Desactivar</string>
+    <string name="notificaciones_activadas">Notificaciones activadas</string>
+    <string name="notificaciones_desactivadas">Notificaciones desactivadas</string>
+    <string name="privacidad_texto">La aplicación utiliza los datos de tu perfil para identificar tu sesión y mostrar tu información.
+
+Tu sesión se guarda en este dispositivo. Al cerrar sesión, se elimina la sesión activa, pero no tu cuenta.
+
+No compartas tu contraseña.</string>
+    <string name="entendido">Entendido</string>
+    <string name="faq_perfil">¿Cómo edito mi perfil?</string>
+    <string name="faq_favoritos">¿Cómo guardo un restaurante favorito?</string>
+    <string name="faq_onboarding">¿Cómo vuelvo a ver el tutorial?</string>
+    <string name="faq_sesion">¿Cómo cierro sesión?</string>
+    <string name="faq_perfil_respuesta">Entra en Mi perfil y utiliza la opción de editar para actualizar tus datos.</string>
+    <string name="faq_favoritos_respuesta">Abre la ficha del restaurante y pulsa el icono de favoritos.</string>
+    <string name="faq_onboarding_respuesta">Pulsa “Volver a ver el onboarding” para repetir el tutorial.</string>
+    <string name="faq_sesion_respuesta">Pulsa “Cerrar sesión” y confirma. Tu cuenta seguirá guardada.</string>
+    <string name="volver">Volver</string>
+    <string name="ayuda_texto">¿Necesitas ayuda?
+
+• Para cambiar tus datos, entra en Mi perfil.
+• Para aprender a utilizar la aplicación, vuelve a ver el onboarding.
+• Si algo no funciona, cierra y vuelve a abrir la aplicación.</string>
+    <string name="ver_faq">Ver preguntas frecuentes</string>
+    <string name="cerrar_sesion_confirmacion">¿Seguro que quieres cerrar tu sesión? Tu cuenta y tus datos guardados no se eliminarán.</string>
 </resources>

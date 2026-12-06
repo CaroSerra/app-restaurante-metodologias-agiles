@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apte pour tous</string>
+    <string name="login_title">Connexion</string>
+    <string name="login_email_hint">E-mail</string>
+    <string name="login_password_hint">Mot de passe</string>
+    <string name="login_no_account">Vous n’avez pas de compte ? <b><u>Créer un compte</u></b>.</string>
+    <string name="login_social_title">Ou se connecter avec :</string>
+    <string name="login_button">Se connecter</string>
+    <string name="cd_google">Se connecter avec Google</string>
+    <string name="cd_facebook">Se connecter avec Facebook</string>
+    <string name="cd_apple">Se connecter avec Apple</string>
+    <string name="cd_x">Se connecter avec X</string>
+    <string name="registro_title">Inscription</string>
+    <string name="registro_nombre_hint">Prénom</string>
+    <string name="registro_apellido_hint">Nom</string>
+    <string name="registro_button">Créer un compte</string>
+    <string name="registro_ok">Votre compte a été créé avec succès !</string>
+    <string name="error_campos_vacios">Veuillez remplir tous les champs</string>
+    <string name="error_email_invalido">Saisissez une adresse e-mail valide</string>
+    <string name="error_login">E-mail ou mot de passe incorrect</string>
+    <string name="proximamente">Bientôt disponible</string>
+    <string name="registro_google">S’inscrire avec Google</string>
+    <string name="error_email_existente">Un compte avec cet e-mail existe déjà</string>
+    <string name="error_google">Connexion Google impossible</string>
+    <string name="default_web_client_id">PEGA_AQUI_TU_ID_DE_CLIENTE_WEB.apps.googleusercontent.com</string>
+    <string name="inicio_buscar_hint">Rechercher...</string>
+    <string name="inicio_comparar">Comparer</string>
+    <string name="inicio_favoritos">Favoris</string>
+    <string name="cd_buscar">Rechercher</string>
+    <string name="cd_perfil">Profil</string>
+    <string name="cd_mi_ubicacion">Ma position</string>
+    <string name="cd_restaurante_mapa">Restaurant sur la carte</string>
+    <string name="cd_desplegar">Développer la liste des restaurants</string>
+    <string name="cd_reportar">Signaler</string>
+    <string name="cd_favorito_add">Ajouter aux favoris</string>
+    <string name="comparar_button">Comparer</string>
+    <string name="comparacion_instruccion">Sélectionnez 2 restaurants</string>
+    <string name="comparacion_titulo">Comparaison</string>
+    <string name="comparacion_maximo">Vous pouvez comparer seulement 2 restaurants</string>
+    <string name="platos_aptos">Nombre de plats adaptés</string>
+    <string name="cd_cerrar">Fermer</string>
+    <plurals name="restaurantes_seleccionados">
+        <item quantity="one">%d restaurant sélectionné</item>
+        <item quantity="other">%d restaurants sélectionnés</item>
+    </plurals>
+    <string name="favoritos_titulo">Favoris</string>
+    <string name="favoritos_vacio">Vous n’avez pas encore de restaurants favoris</string>
+    <string name="favorito_anadido">Ajouté aux favoris</string>
+    <string name="favorito_eliminado">Retiré des favoris</string>
+    <string name="favorito_resenas">Avis :</string>
+    <string name="favorito_horario">Horaires :</string>
+    <string name="cd_volver">Retour</string>
+    <string name="cd_eliminar">Retirer des favoris</string>
+    <string name="tab_menu">Menu</string>
+    <string name="tab_resenas">Avis</string>
+    <string name="menu_vacio">Aucun plat dans cette gamme de prix</string>
+    <string name="resena_anadir"><u>Ajouter un commentaire</u></string>
+    <string name="resena_dialog_hint">Écrivez votre commentaire</string>
+    <string name="resena_publicar">Publier</string>
+    <string name="resena_publicada">Commentaire publié</string>
+    <string name="resena_sin_puntuacion">Touchez les étoiles pour noter</string>
+    <string name="resena_sin_texto">Écrivez un commentaire</string>
+    <string name="resena_anonimo">Anonyme</string>
+    <string name="cancelar">Annuler</string>
+    <string name="config_mi_perfil">Mon profil</string>
+    <string name="config_titulo">Paramètres</string>
+    <string name="config_accesibilidad">Accessibilité</string>
+    <string name="config_idioma">Langue</string>
+    <string name="config_notificaciones">Notifications</string>
+    <string name="config_privacidad">Confidentialité</string>
+    <string name="config_preguntas">Questions fréquentes</string>
+    <string name="config_onboarding">Revoir le tutoriel</string>
+    <string name="config_ayuda">Aide</string>
+    <string name="config_cerrar_sesion">Déconnexion</string>
+    <string name="cd_editar_perfil">Modifier le profil</string>
+    <string name="idioma_titulo">Langue de l’application</string>
+    <string name="idioma_espanol">Espagnol</string>
+    <string name="idioma_ingles">Anglais</string>
+    <string name="idioma_frances">Français</string>
+    <string name="idioma_catalan">Catalan</string>
+    <string name="guardar">Enregistrer</string>
+    <string name="accesibilidad_texto_grande">Texte plus grand</string>
+    <string name="accesibilidad_contraste">Contraste élevé</string>
+    <string name="accesibilidad_guardada">Préférences d’accessibilité enregistrées</string>
+    <string name="notificaciones_descripcion">Activer ou désactiver les notifications de l’application.</string>
+    <string name="activar">Activer</string>
+    <string name="desactivar">Désactiver</string>
+    <string name="notificaciones_activadas">Notifications activées</string>
+    <string name="notificaciones_desactivadas">Notifications désactivées</string>
+    <string name="privacidad_texto">L’application utilise les données de votre profil pour identifier votre session et afficher vos informations.
+
+Votre session est enregistrée sur cet appareil. La déconnexion termine la session active, mais ne supprime pas votre compte.
+
+Ne partagez pas votre mot de passe.</string>
+    <string name="entendido">Compris</string>
+    <string name="faq_perfil">Comment modifier mon profil ?</string>
+    <string name="faq_favoritos">Comment enregistrer un restaurant en favori ?</string>
+    <string name="faq_onboarding">Comment revoir le tutoriel ?</string>
+    <string name="faq_sesion">Comment me déconnecter ?</string>
+    <string name="faq_perfil_respuesta">Ouvrez Mon profil et utilisez l’option de modification pour mettre à jour vos informations.</string>
+    <string name="faq_favoritos_respuesta">Ouvrez la fiche du restaurant et appuyez sur l’icône des favoris.</string>
+    <string name="faq_onboarding_respuesta">Appuyez sur « Revoir le tutoriel » pour recommencer.</string>
+    <string name="faq_sesion_respuesta">Appuyez sur « Déconnexion » et confirmez. Votre compte restera enregistré.</string>
+    <string name="volver">Retour</string>
+    <string name="ayuda_texto">Besoin d’aide ?
+
+• Pour modifier vos informations, ouvrez Mon profil.
+• Pour apprendre à utiliser l’application, revoyez le tutoriel.
+• En cas de problème, fermez puis rouvrez l’application.</string>
+    <string name="ver_faq">Voir les questions fréquentes</string>
+    <string name="cerrar_sesion_confirmacion">Voulez-vous vraiment vous déconnecter ? Votre compte et vos données enregistrées ne seront pas supprimés.</string>
+</resources>

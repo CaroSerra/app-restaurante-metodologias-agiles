@@ -40,10 +40,10 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Restaurante restaurante = listaFavoritos.get(position);
 
-        holder.tvFavNombre.setText(restaurante.getNombre());
+        holder.tvFavNombre.setText(Traducciones.t(holder.itemView.getContext(), restaurante.getNombre()));
         holder.tvFavValoracion.setText(restaurante.getEstrellas());
         holder.tvFavHorario.setText(restaurante.getHorario());
-        holder.tvFavDias.setText(restaurante.getDias());
+        holder.tvFavDias.setText(Traducciones.t(holder.itemView.getContext(), restaurante.getDias()));
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override

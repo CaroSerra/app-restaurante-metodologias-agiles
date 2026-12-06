@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_continuar">Continue</string>
+    <string name="onboarding_saltar">Skip</string>
+    <string name="onboarding_terminar">Finish</string>
+    <string name="onboarding_enviar">Send</string>
+    <string name="onboarding_mapa">Let\'s start with the map, where the restaurants in your area are marked. Scroll down a bit!</string>
+    <string name="onboarding_restaurantes">Here you can see the restaurants marked on the map. Tap one of them!</string>
+    <string name="onboarding_detalle">As you can see, it shows you the menu and the reviews! Now let\'s compare.</string>
+    <string name="onboarding_comparar">Comparing restaurants is as easy as tapping the scales at the top left. Try it!</string>
+    <string name="onboarding_seleccionar_dos">Now try selecting a couple of restaurants.</string>
+    <string name="onboarding_pulsar_comparar">To make the comparison, you must tap the “Compare” button at the top.</string>
+    <string name="onboarding_visualizacion">Next, you can see the suitable options you have, the dishes and the prices.</string>
+    <string name="onboarding_reportar">Now, if you need to report a restaurant, tap the triangle on the right.</string>
+    <string name="onboarding_form_reportar">Remember to fill in all the fields and try to be precise so we can improve!</string>
+    <string name="onboarding_estrellas">Tap the stars depending on how much you liked it. You\'re free to comment!</string>
+    <string name="onboarding_form_resena">Remember that you can also rate restaurants to help other users choose!</string>
+    <string name="onboarding_perfil">Want to see your personal details or your favorites? Go to your profile, at the top right!</string>
+    <string name="onboarding_alergenos">If you tap the “+” in active allergens, you\'ll see your list of allergens.</string>
+    <string name="onboarding_familia">Here you can also turn “Family Mode” on or off, and add or remove people.</string>
+    <string name="onboarding_favoritos_final">Finally, here you can see your favorites. And you\'re done! Great! Enjoy your meal!</string>
+    <string name="onboarding_restaurante_default">La Plaza Restaurant</string>
+    <string name="reportar_titulo">Report %1$s</string>
+    <string name="reportar_instruccion">Enter the aspect to update (e.g. opening hours, menu, prices…)</string>
+    <string name="reportar_aspecto_hint">Aspect to update</string>
+    <string name="reportar_detalles_hint">Details</string>
+    <string name="resena_etiqueta">Review:</string>
+    <string name="resena_onboarding_hint">Your opinion</string>
+    <string name="perfil_nombre_placeholder">User Name</string>
+    <string name="perfil_correo_placeholder">User Email</string>
+    <string name="perfil_alergenos">Active allergens +</string>
+    <string name="perfil_modo_familia">Family Mode:</string>
+    <string name="perfil_editar">Edit profile</string>
+</resources>

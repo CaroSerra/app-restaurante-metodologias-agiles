@@ -45,4 +45,32 @@
         <item name="backgroundTint">@color/primary_green</item>
         <item name="cornerRadius">12dp</item>
     </style>
+
+    <!-- Deslizador de rango de precio: solo apariencia -->
+    <style name="Widget.App.Slider" parent="Widget.Material3.Slider">
+        <!-- Pista fina y redondeada, continua -->
+        <item name="trackHeight">6dp</item>
+        <item name="trackCornerSize">3dp</item>
+        <item name="trackInsideCornerSize">3dp</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="trackColorActive">@color/verde_950</item>
+        <item name="trackColorInactive">@color/neutral_250</item>
+
+        <!-- Tirador circular blanco con borde verde y sombra suave -->
+        <item name="thumbWidth">28dp</item>
+        <item name="thumbHeight">28dp</item>
+        <item name="thumbRadius">14dp</item>
+        <item name="thumbTrackGapSize">0dp</item>
+        <item name="thumbColor">@color/white</item>
+        <item name="thumbStrokeColor">@color/verde_950</item>
+        <item name="thumbStrokeWidth">2dp</item>
+        <item name="thumbElevation">4dp</item>
+
+        <!-- Halo al tocar -->
+        <item name="haloRadius">22dp</item>
+        <item name="haloColor">@color/verde_450</item>
+
+        <item name="tickVisible">false</item>
+        <item name="labelBehavior">gone</item>
+    </style>
 </resources>
