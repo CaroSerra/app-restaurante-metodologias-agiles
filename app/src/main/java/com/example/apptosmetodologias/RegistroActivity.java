@@ -3,6 +3,7 @@ package com.example.apptosmetodologias;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -13,12 +14,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// REGISTRO
+// REGISTRO (solo con email; el registro con Google se hace desde el login)
 
 public class RegistroActivity extends AppCompatActivity {
 
+    public static final String EXTRA_EMAIL = "extra_email";
+
     private EditText etNombre, etApellido, etEmail, etPassword;
-    private Button btnRegistrar, btnGoogle;
+    private Button btnRegistrar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,10 +36,10 @@ public class RegistroActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         btnRegistrar = findViewById(R.id.btnRegistrar);
-        btnGoogle = findViewById(R.id.btnGoogleRegistro);
 
-        btnRegistrar.setOnClickListener(v -> registrarConEmail());
-        btnGoogle.setOnClickListener(v -> registrarConGoogle());
+        btnRegistrar.setOnClickListener(v -> {
+                registrarConEmail();
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -59,38 +62,11 @@ public class RegistroActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.error_email_existente, Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(this, R.string.registro_ok, Toast.LENGTH_SHORT).show();
-            // TODO: ir a AlergenosActivity cuando esté hecha
-            finish(); // vuelve al login, que ya mostrará este email
+            Intent intent = new Intent(RegistroActivity.this, AlergenosActivity.class);
+            intent.putExtra("modo", "REGISTRO");
+            intent.putExtra("email", email);
+            startActivity(intent);
+            finish(); // opcional: evita volver al formulario de registro con "atrás"
         }
-    }
-
-    private void registrarConGoogle() {
-        GoogleAuthHelper.iniciarSesion(this, new GoogleAuthHelper.Callback() {
-            @Override
-            public void onExito(String email, String nombre, String apellido) {
-                // Si ya existía la cuenta, se reutiliza
-                if (!UsuariosHelper.existe(RegistroActivity.this, email)) {
-                    UsuariosHelper.registrar(RegistroActivity.this,
-                            nombre, apellido, email, null, "google");
-                }
-                UsuariosHelper.iniciarSesion(RegistroActivity.this, email);
-                Toast.makeText(RegistroActivity.this, R.string.registro_ok,
-                        Toast.LENGTH_SHORT).show();
-
-                // TODO: ir a AlergenosActivity cuando esté hecha
-                Intent i = new Intent(RegistroActivity.this, InicioActivity.class);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(i);
-                finish();
-            }
-
-            @Override
-            public void onError(boolean cancelado) {
-                if (!cancelado) {
-                    Toast.makeText(RegistroActivity.this, R.string.error_google,
-                            Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
     }
 }

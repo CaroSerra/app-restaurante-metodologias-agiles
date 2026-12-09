@@ -66,7 +66,18 @@
             android:name=".ConfiguracionActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
+        <activity
+            android:name=".AlergenosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ActivarMFActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NumPersonasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AnadirPersonasActivity"
+            android:exported="false" />
     </application>
 
 

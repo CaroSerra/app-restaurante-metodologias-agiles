@@ -57,14 +57,19 @@ public class MainActivity extends AppCompatActivity {
         tvCrearCuenta.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, RegistroActivity.class)));
 
-        // Google: si la cuenta existe entra; si no, la crea y entra
+        // Google: un solo botón para iniciar sesión Y registrarse.
+        // Si la cuenta existe entra; si no, la crea y entra.
         btnGoogle.setOnClickListener(v -> GoogleAuthHelper.iniciarSesion(this,
                 new GoogleAuthHelper.Callback() {
                     @Override
                     public void onExito(String email, String nombre, String apellido) {
-                        if (!UsuariosHelper.existe(MainActivity.this, email)) {
+                        boolean esNueva = !UsuariosHelper.existe(MainActivity.this, email);
+                        if (esNueva) {
                             UsuariosHelper.registrar(MainActivity.this,
                                     nombre, apellido, email, null, "google");
+                            Toast.makeText(MainActivity.this, R.string.registro_ok,
+                                    Toast.LENGTH_SHORT).show();
+                            // TODO: si es nueva, ir a AlergenosActivity cuando esté hecha
                         }
                         UsuariosHelper.iniciarSesion(MainActivity.this, email);
                         irAInicio();
@@ -73,28 +78,17 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onError(boolean cancelado) {
                         if (!cancelado) {
-                            Toast.makeText(MainActivity.this, R.string.error_login,
+                            Toast.makeText(MainActivity.this, R.string.error_google,
                                     Toast.LENGTH_SHORT).show();
                         }
                     }
                 }));
-
-        // Resto de logins sociales: de momento sin funcionalidad
-        View.OnClickListener socialListener = v ->
-                Toast.makeText(MainActivity.this, R.string.proximamente, Toast.LENGTH_SHORT).show();
-        btnFacebook.setOnClickListener(socialListener);
-        btnApple.setOnClickListener(socialListener);
-        btnX.setOnClickListener(socialListener);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
     }
 
     private void irAInicio() {
-        startActivity(new Intent(MainActivity.this, InicioActivity.class));
+        Intent i = new Intent(MainActivity.this, InicioActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
         finish(); // para que "atrás" no vuelva al login
     }
 

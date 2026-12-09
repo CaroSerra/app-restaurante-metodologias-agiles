@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_continuar">Continuar</string>
+
+    <!-- Alérgenos -->
+    <string name="alergenos_titulo">Alérgenos</string>
+    <string name="alergenos_subtitulo">Selecciona los alérgenos que debes evitar y filtraremos los restaurantes por ti.</string>
+    <string name="alergenos_subtitulo_familiar">Selecciona los alérgenos de %1$s.</string>
+    <string name="alergenos_mas_tarde">Más tarde</string>
+
+    <!-- Modo Familiar -->
+    <string name="mf_titulo">Modo Familiar</string>
+    <string name="mf_descripcion">Añade a las personas con las que sueles comer y filtraremos los restaurantes teniendo en cuenta los alérgenos de todos.</string>
+    <string name="mf_pregunta">¿Quieres activar el Modo Familiar?</string>
+    <string name="mf_si">Sí</string>
+    <string name="mf_no">No</string>
+    <string name="mf_elige_opcion">Selecciona una opción</string>
+
+    <string name="mf_num_titulo">¿Cuántas personas?</string>
+    <string name="mf_num_descripcion">Sin contarte a ti, ¿cuántas personas quieres añadir?</string>
+    <string name="cd_menos">Quitar una persona</string>
+    <string name="cd_mas">Añadir una persona</string>
+
+    <string name="mf_anadir_titulo">Añadir personas</string>
+    <string name="mf_persona_progreso">Persona %1$d de %2$d</string>
+    <string name="mf_seleccionar_alergenos">Seleccionar alérgenos</string>
+    <string name="mf_sin_alergenos">Sin alérgenos seleccionados</string>
+    <string name="mf_alergenos_resumen">Alérgenos: %1$s</string>
+    <string name="mf_error_nombre">Escribe un nombre</string>
+
+    <!-- Popup final -->
+    <string name="popup_titulo">Antes de terminar, ¡vamos a enseñarte cómo funciona!</string>
+</resources>
