@@ -184,7 +184,7 @@ public class InicioActivity extends AppCompatActivity {
 
         // ----- Panel inferior -----
         behavior = BottomSheetBehavior.from(bottomSheet);
-        behavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+        behavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
 
         handle.setOnClickListener(new View.OnClickListener() {
             @Override
