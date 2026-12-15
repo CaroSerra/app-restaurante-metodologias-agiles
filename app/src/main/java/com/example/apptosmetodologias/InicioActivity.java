@@ -543,11 +543,13 @@ public class InicioActivity extends AppCompatActivity {
     }
 
     // Una fila de plato (la usan el menú y la comparación)
+    // Una fila de plato (la usan el menú y la comparación)
     private View crearVistaPlato(Plato plato, LinearLayout padre) {
         View vista = getLayoutInflater().inflate(R.layout.item_plato, padre, false);
         TextView tvPlatoNombre = vista.findViewById(R.id.tvPlatoNombre);
         TextView tvPlatoPrecio = vista.findViewById(R.id.tvPlatoPrecio);
         ImageView ivAlergeno = vista.findViewById(R.id.ivPlatoAlergeno);
+        ImageView ivImagen = vista.findViewById(R.id.ivPlatoImagen);
 
         tvPlatoNombre.setText(Traducciones.t(this, plato.getNombre()));
         tvPlatoPrecio.setText(plato.getPrecio() + " €");
@@ -557,9 +559,15 @@ public class InicioActivity extends AppCompatActivity {
         } else {
             ivAlergeno.setVisibility(View.INVISIBLE);
         }
+
+        if (plato.getImagen() != 0) {
+            ivImagen.setImageResource(plato.getImagen());
+            ivImagen.setVisibility(View.VISIBLE);
+        } else {
+            ivImagen.setVisibility(View.GONE);
+        }
         return vista;
     }
-
     // Diálogo para escribir el comentario
     private void mostrarDialogoResena() {
         int puntuacion = (int) rbNuevaResena.getRating();

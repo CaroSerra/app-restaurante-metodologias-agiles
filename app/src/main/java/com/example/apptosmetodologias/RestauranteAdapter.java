@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -60,6 +61,20 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
         holder.tvHorarioDireccion.setText(Traducciones.horarioDireccion(holder.itemView.getContext(), restaurante));
         holder.tvValoracion.setText(restaurante.getEstrellas());
 
+        // Fotos: portada + primeros platos que tengan imagen
+        List<Integer> fotos = new ArrayList<>();
+        if (restaurante.getPortada() != 0) {
+            fotos.add(restaurante.getPortada());
+        }
+        for (Plato p : restaurante.getPlatos()) {
+            if (p.getImagen() != 0 && fotos.size() < 3) {
+                fotos.add(p.getImagen());
+            }
+        }
+        ponerFoto(holder.ivFoto1, fotos, 0);
+        ponerFoto(holder.ivFoto2, fotos, 1);
+        ponerFoto(holder.ivFoto3, fotos, 2);
+
         if (seleccionados.contains(restaurante)) {
             holder.itemView.setBackgroundResource(R.drawable.bg_tarjeta_seleccionada);
         } else {
@@ -107,7 +122,14 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
             }
         });
     }
-
+    // Si no hay foto para ese hueco, se queda el recuadro gris del layout
+    private void ponerFoto(ImageView iv, List<Integer> fotos, int indice) {
+        if (indice < fotos.size()) {
+            iv.setImageResource(fotos.get(indice));
+        } else {
+            iv.setImageDrawable(null);
+        }
+    }
     @Override
     public int getItemCount() {
         return listaRestaurantes.size();
@@ -116,6 +138,7 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvNombre, tvHorarioDireccion, tvValoracion;
         ImageButton btnReportar, btnFavorito;
+        ImageView ivFoto1, ivFoto2, ivFoto3;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -124,6 +147,8 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
             tvValoracion = itemView.findViewById(R.id.tvValoracion);
             btnReportar = itemView.findViewById(R.id.btnReportar);
             btnFavorito = itemView.findViewById(R.id.btnFavorito);
+            ivFoto1 = itemView.findViewById(R.id.ivFoto1);
+            ivFoto2 = itemView.findViewById(R.id.ivFoto2);
+            ivFoto3 = itemView.findViewById(R.id.ivFoto3);
         }
-    }
-}
+    }}
