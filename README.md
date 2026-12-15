@@ -8,7 +8,7 @@
 ## Pasos
 
 1. **Descarga el APK**
-   Descarga el archivo `.apk` de la última versión
+   Descarga el archivo `.apk` del siguiente enlace `https://drive.google.com/file/d/1iU-6Rd1zN8pX_3oTk7uC13IOBRSJtqLw/view?usp=drive_link`
 
 2. **Pásalo al móvil** (si lo descargaste en el ordenador)
    Cópialo por cable USB, Bluetooth, correo o almacenamiento en la nube.
