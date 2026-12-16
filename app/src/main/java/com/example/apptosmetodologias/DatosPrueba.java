@@ -21,9 +21,9 @@ public class DatosPrueba {
                     40.4168, -3.7038,
                     R.drawable.rest1_portada,
                     new ArrayList<>(Arrays.asList(
-                            new Plato("Salmón al curry", 20, R.drawable.rest1_plato1, "Pescado"),
-                            new Plato("Trucha", 15, R.drawable.rest1_plato2, "Pescado"),
-                            new Plato("Arroz con leche", 30, R.drawable.rest2_plato1, "Leche"),
+                            new Plato("Salmón al curry", 20, R.drawable.rest3_plato1, "Pescado"),
+                            new Plato("Trucha", 15, R.drawable.rest3_plato2, "Pescado"),
+                            new Plato("Arroz con leche", 30, R.drawable.rest1_plato1, "Leche"),
                             new Plato("Tortilla de patata", 40, R.drawable.rest2_plato2, "Huevos"),
                             new Plato("Dorada a la plancha", 20, R.drawable.rest1_plato2, "Pescado"))),
                     new ArrayList<>(Arrays.asList(
@@ -38,9 +38,9 @@ public class DatosPrueba {
                     40.4217, -3.6905,
                     R.drawable.rest2_portada,
                     new ArrayList<>(Arrays.asList(
-                            new Plato("Bagre frito", 10, R.drawable.rest2_plato1, "Pescado"),
-                            new Plato("Salmón", 25, R.drawable.rest2_plato2, "Pescado"),
-                            new Plato("Croquetas caseras", 9, R.drawable.rest2_plato1, "Gluten", "Leche"))),
+                            new Plato("Bagre frito", 10, R.drawable.rest1_plato2, "Pescado"),
+                            new Plato("Salmón", 25, R.drawable.rest3_plato1, "Pescado"),
+                            new Plato("Croquetas caseras", 9, R.drawable.rest2_plato2, "Gluten", "Leche"))),
                     new ArrayList<>(Arrays.asList(
                             new Resena("Lucía M.", 3, "Buen sitio, aunque algo lento.")))));
 
@@ -84,7 +84,7 @@ public class DatosPrueba {
                     R.drawable.rest1_portada,
                     new ArrayList<>(Arrays.asList(
                             new Plato("Nigiri variado", 16, R.drawable.rest3_plato1, "Pescado"),
-                            new Plato("Ramen", 12, R.drawable.rest1_plato2, "Gluten", "Huevos", "Soja"),
+                            new Plato("Ramen", 12, R.drawable.rest2_plato2, "Gluten", "Huevos", "Soja"),
                             new Plato("Gyozas", 7, R.drawable.rest2_plato2, "Gluten", "Soja"))),
                     new ArrayList<>(Arrays.asList(
                             new Resena("Pablo G.", 4, "Pescado muy fresco.")))));
@@ -98,26 +98,11 @@ public class DatosPrueba {
                     40.4249, -3.6757,
                     R.drawable.rest2_portada,
                     new ArrayList<>(Arrays.asList(
-                            new Plato("Chuletón", 28, R.drawable.rest1_plato1),
-                            new Plato("Patatas bravas", 7, R.drawable.rest1_plato2),
+                            new Plato("Tacos", 28, R.drawable.rest2_plato1),
+                            new Plato("Patatas bravas", 7, R.drawable.rest2_plato2),
                             new Plato("Croquetas de jamón", 9, R.drawable.rest3_plato1, "Gluten", "Leche"))),
                     new ArrayList<>(Arrays.asList(
                             new Resena("Elena T.", 3, "Buena carne, local ruidoso.")))));
-
-            restaurantes.add(new Restaurante(7,
-                    "Green Bowl",
-                    "9:00 - 22:00",
-                    "Calle Atocha",
-                    "De lunes a sábado.",
-                    4, 9,
-                    40.4112, -3.6998,
-                    R.drawable.rest1_portada,
-                    new ArrayList<>(Arrays.asList(
-                            new Plato("Bowl de quinoa", 10, R.drawable.rest3_plato1),
-                            new Plato("Hummus con crudités", 7, R.drawable.rest3_plato2, "Granos de sésamo"),
-                            new Plato("Tarta de zanahoria", 5, R.drawable.rest1_plato2, "Gluten", "Huevos", "Leche", "Frutos de cáscara"))),
-                    new ArrayList<>(Arrays.asList(
-                            new Resena("Sofía L.", 4, "Opciones para todos los alérgenos.")))));
         }
         return restaurantes;
     }

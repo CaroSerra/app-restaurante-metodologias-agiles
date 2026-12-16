@@ -122,7 +122,8 @@
                 android:layout_height="match_parent"
                 android:background="@color/neutral_250"
                 android:contentDescription="@null"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/rest1_portada" />
 
             <ImageView
                 android:id="@+id/ivFoto2"
@@ -131,7 +132,8 @@
                 android:layout_marginStart="8dp"
                 android:background="@color/neutral_250"
                 android:contentDescription="@null"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/rest1_plato1" />
 
             <ImageView
                 android:id="@+id/ivFoto3"
@@ -140,7 +142,8 @@
                 android:layout_marginStart="8dp"
                 android:background="@color/neutral_250"
                 android:contentDescription="@null"
-                android:scaleType="centerCrop" />
+                android:scaleType="centerCrop"
+                android:src="@drawable/rest1_plato2" />
         </LinearLayout>
     </HorizontalScrollView>
 </LinearLayout>

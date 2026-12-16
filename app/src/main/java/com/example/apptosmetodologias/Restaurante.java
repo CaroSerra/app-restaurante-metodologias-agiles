@@ -11,7 +11,7 @@ public class Restaurante {
     private String dias;
     private int valoracion; // de 0 a 5
     private int platosAptos;
-    private int portada;          // R.drawable.xxx
+    private int portada;    // R.drawable.xxx
     private List<Plato> platos;
     private List<Resena> resenas;
     private double latitud;
