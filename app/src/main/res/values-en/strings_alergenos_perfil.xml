@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dato_alergeno_gluten">Gluten</string>
+    <string name="dato_alergeno_crustaceos">Crustaceans</string>
+    <string name="dato_alergeno_huevos">Eggs</string>
+    <string name="dato_alergeno_pescado">Fish</string>
+    <string name="dato_alergeno_cacahuetes">Peanuts</string>
+    <string name="dato_alergeno_soja">Soy</string>
+    <string name="dato_alergeno_leche">Milk</string>
+    <string name="dato_alergeno_frutos">Tree nuts</string>
+    <string name="dato_alergeno_moluscos">Molluscs</string>
+    <string name="dato_alergeno_apio">Celery</string>
+    <string name="dato_alergeno_sesamo">Sesame seeds</string>
+    <string name="dato_alergeno_mostaza">Mustard</string>
+    <string name="dato_alergeno_altramuz">Lupin</string>
+    <string name="perfil_sin_alergenos">No allergens selected</string>
+    <string name="perfil_familiares">Family: %1$s</string>
+</resources>

@@ -20,6 +20,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.imageview.ShapeableImageView;
@@ -33,6 +37,8 @@ public class PerfilActivity extends AppCompatActivity {
     private MaterialCheckBox cbModoFamilia;
     private MaterialButton btnFavoritos;
     private ShapeableImageView ivAvatar;
+    private TextView tvAlergenosResumen, tvFamiliares;
+    private String email = "";
     private SharedPreferences prefs;
 
     // Abre Favoritos y, si el usuario toca un restaurante, reenvía su id al mapa
@@ -69,6 +75,19 @@ public class PerfilActivity extends AppCompatActivity {
                 }).start();
             });
 
+    // Editar los alérgenos desde el perfil: se reutiliza la pantalla de selección en modo
+    // "FAMILIAR" (devuelve la lista) y aquí se guardan en el usuario de la sesión.
+    private final ActivityResultLauncher<Intent> alergenosLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    ArrayList<String> sel = result.getData().getStringArrayListExtra("alergenos");
+                    AlergenosHelper.guardarAlergenos(this, email,
+                            sel == null ? new HashSet<String>() : new HashSet<>(sel));
+                    actualizarResumen();
+                }
+            });
+
     private void elegirFoto() {
         fotoLauncher.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
@@ -91,6 +110,9 @@ public class PerfilActivity extends AppCompatActivity {
         cbModoFamilia = findViewById(R.id.cbModoFamilia);
         btnFavoritos = findViewById(R.id.btnFavoritos);
         ivAvatar = findViewById(R.id.ivAvatar);
+        tvAlergenosResumen = findViewById(R.id.tvAlergenosResumen);
+        tvFamiliares = findViewById(R.id.tvFamiliares);
+        email = UsuariosHelper.getSesionEmail(this);
 
         PerfilFoto.aplicar(this, ivAvatar, 4);
 
@@ -105,12 +127,14 @@ public class PerfilActivity extends AppCompatActivity {
         btnVolver.setOnClickListener(cerrarListener);
         btnCerrar.setOnClickListener(cerrarListener);
 
-        // Modo familia: se guarda en cuanto se marca / desmarca
-        cbModoFamilia.setChecked(prefs.getBoolean("modoFamilia", false));
+        // Modo familiar: lo elegido en el registro, guardado en el usuario de la sesión.
+        // El estado inicial se pone ANTES de enganchar el listener.
+        cbModoFamilia.setChecked(AlergenosHelper.isModoFamiliar(this, email));
         cbModoFamilia.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                prefs.edit().putBoolean("modoFamilia", isChecked).apply();
+                AlergenosHelper.setModoFamiliar(PerfilActivity.this, email, isChecked);
+                actualizarResumen();
             }
         });
 
@@ -131,11 +155,15 @@ public class PerfilActivity extends AppCompatActivity {
         btnEditar.setOnClickListener(fotoListener);
         ivAvatar.setOnClickListener(fotoListener);
 
-        // Alérgenos: aún sin pantalla
+        // Alérgenos activos +: editar la selección guardada en el registro
         tvAlergenos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(PerfilActivity.this, R.string.proximamente, Toast.LENGTH_SHORT).show();
+                alergenosLauncher.launch(new Intent(PerfilActivity.this, AlergenosActivity.class)
+                        .putExtra("modo", "FAMILIAR")
+                        .putExtra("email", email)
+                        .putStringArrayListExtra("preseleccionados",
+                                new ArrayList<>(AlergenosHelper.getAlergenos(PerfilActivity.this, email))));
             }
         });
 
@@ -144,6 +172,37 @@ public class PerfilActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        actualizarResumen();
+    }
+
+    // Muestra los alérgenos y los familiares guardados para este usuario.
+    private void actualizarResumen() {
+        Set<String> propios = AlergenosHelper.getAlergenos(this, email);
+        StringBuilder texto = new StringBuilder();
+        for (String alergeno : AlergenosHelper.LISTA) {
+            if (!propios.contains(alergeno)) continue;
+            if (texto.length() > 0) texto.append(" · ");
+            texto.append(Traducciones.t(this, alergeno));
+        }
+        tvAlergenosResumen.setText(texto.length() == 0
+                ? getString(R.string.perfil_sin_alergenos) : texto.toString());
+
+        org.json.JSONArray familiares = AlergenosHelper.getFamiliares(this, email);
+        StringBuilder nombres = new StringBuilder();
+        for (int i = 0; i < familiares.length(); i++) {
+            org.json.JSONObject f = familiares.optJSONObject(i);
+            if (f == null || f.optString("nombre").isEmpty()) continue;
+            if (nombres.length() > 0) nombres.append(", ");
+            nombres.append(f.optString("nombre"));
+        }
+        boolean mostrar = AlergenosHelper.isModoFamiliar(this, email) && nombres.length() > 0;
+        tvFamiliares.setVisibility(mostrar ? View.VISIBLE : View.GONE);
+        if (mostrar) tvFamiliares.setText(getString(R.string.perfil_familiares, nombres.toString()));
     }
 
     // Recupera el usuario asociado a la sesión activa.

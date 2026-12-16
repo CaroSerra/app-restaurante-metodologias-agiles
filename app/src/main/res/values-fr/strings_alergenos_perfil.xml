@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dato_alergeno_gluten">Gluten</string>
+    <string name="dato_alergeno_crustaceos">Crustacés</string>
+    <string name="dato_alergeno_huevos">Œufs</string>
+    <string name="dato_alergeno_pescado">Poisson</string>
+    <string name="dato_alergeno_cacahuetes">Cacahuètes</string>
+    <string name="dato_alergeno_soja">Soja</string>
+    <string name="dato_alergeno_leche">Lait</string>
+    <string name="dato_alergeno_frutos">Fruits à coque</string>
+    <string name="dato_alergeno_moluscos">Mollusques</string>
+    <string name="dato_alergeno_apio">Céleri</string>
+    <string name="dato_alergeno_sesamo">Graines de sésame</string>
+    <string name="dato_alergeno_mostaza">Moutarde</string>
+    <string name="dato_alergeno_altramuz">Lupin</string>
+    <string name="perfil_sin_alergenos">Aucun allergène sélectionné</string>
+    <string name="perfil_familiares">Famille : %1$s</string>
+</resources>

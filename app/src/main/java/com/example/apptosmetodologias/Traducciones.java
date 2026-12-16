@@ -7,8 +7,9 @@ import java.util.Map;
 
 /**
  * Traduce los datos de ejemplo de los restaurantes (platos, días, direcciones,
- * reseñas de muestra), que están escritos en español en DatosPrueba. Se traduce
- * al mostrar, con el Context de la pantalla, así sigue el idioma elegido.
+ * reseñas de muestra) y los nombres de los alérgenos, que están escritos en
+ * español en DatosPrueba y AlergenosHelper. Se traduce al mostrar, con el
+ * Context de la pantalla, así sigue el idioma elegido.
  * Lo que no esté en la lista (nombres propios, reseñas que escribe el usuario…)
  * se muestra tal cual.
  */
@@ -39,6 +40,19 @@ public final class Traducciones {
         MAPA.put("Rapidez y buena comida.", R.string.dato_resena_rapidez);
         MAPA.put("Buen sitio, aunque algo lento.", R.string.dato_resena_lento);
         MAPA.put("Muy buena atención.", R.string.dato_resena_atencion);
+        MAPA.put("Gluten", R.string.dato_alergeno_gluten);
+        MAPA.put("Crustáceos", R.string.dato_alergeno_crustaceos);
+        MAPA.put("Huevos", R.string.dato_alergeno_huevos);
+        MAPA.put("Pescado", R.string.dato_alergeno_pescado);
+        MAPA.put("Cacahuetes", R.string.dato_alergeno_cacahuetes);
+        MAPA.put("Soja", R.string.dato_alergeno_soja);
+        MAPA.put("Leche", R.string.dato_alergeno_leche);
+        MAPA.put("Frutos de cáscara", R.string.dato_alergeno_frutos);
+        MAPA.put("Moluscos", R.string.dato_alergeno_moluscos);
+        MAPA.put("Apio", R.string.dato_alergeno_apio);
+        MAPA.put("Granos de sésamo", R.string.dato_alergeno_sesamo);
+        MAPA.put("Mostaza", R.string.dato_alergeno_mostaza);
+        MAPA.put("Altramuz", R.string.dato_alergeno_altramuz);
     }
 
     private Traducciones() {

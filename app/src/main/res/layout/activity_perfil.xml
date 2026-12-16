@@ -122,6 +122,16 @@
             android:textColor="@color/text_primary"
             android:textSize="22sp" />
 
+        <TextView
+            android:id="@+id/tvAlergenosResumen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            tools:text="Gluten · Leche · Soja" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
@@ -151,6 +161,17 @@
                 android:minHeight="0dp"
                 app:buttonTint="@color/verde_950" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFamiliares"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Familia: Ana, Luis" />
 
         <View
             android:layout_width="match_parent"
