@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Compatibilidad con los alérgenos -->
+    <string name="compatibilidad_cero">No hay platos compatibles con tus alérgenos</string>
+
+    <plurals name="compatibilidad_platos">
+        <item quantity="one">%d plato compatible</item>
+        <item quantity="other">%d platos compatibles</item>
+    </plurals>
+
+    <string name="compatibilidad_sin_filtros">Sin filtros de alérgenos activos</string>
+
+    <string name="compatibilidad_filtro">Solo se muestran platos sin: %1$s</string>
+
+    <string name="menu_vacio_alergenos">No hay platos compatibles con tus alérgenos en este rango de precio</string>
+
+</resources>

@@ -49,6 +49,7 @@ import org.maplibre.android.maps.Style;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class InicioActivity extends AppCompatActivity {
 
@@ -461,13 +462,19 @@ public class InicioActivity extends AppCompatActivity {
         tvNombre.setText(Traducciones.t(this, restaurante.getNombre()));
         tvHorario.setText(Traducciones.horarioDireccion(this, restaurante));
         tvValoracion.setText(restaurante.getEstrellas());
-        tvPlatosAptos.setText(String.valueOf(restaurante.getPlatosAptos()));
 
-        // En la comparación solo se muestran los 2 primeros platos
+        List<Plato> platosAptos = new ArrayList<>();
+        for (Plato plato : restaurante.getPlatos()) {
+            if (AlergenosHelper.esPlatoApto(this, plato)) {
+                platosAptos.add(plato);
+            }
+        }
+        tvPlatosAptos.setText(String.valueOf(platosAptos.size()));
+
+        // En la comparación solo se muestran los 2 primeros platos compatibles
         llPlatos.removeAllViews();
-        List<Plato> platos = restaurante.getPlatos();
-        for (int i = 0; i < Math.min(2, platos.size()); i++) {
-            llPlatos.addView(crearVistaPlato(platos.get(i), llPlatos));
+        for (int i = 0; i < Math.min(2, platosAptos.size()); i++) {
+            llPlatos.addView(crearVistaPlato(platosAptos.get(i), llPlatos));
         }
     }
 
@@ -478,12 +485,31 @@ public class InicioActivity extends AppCompatActivity {
         TextView tvNombre = vista.findViewById(R.id.tvNombre);
         TextView tvHorarioDireccion = vista.findViewById(R.id.tvHorarioDireccion);
         TextView tvValoracion = vista.findViewById(R.id.tvValoracion);
+        TextView tvCompatibilidadAlergenos = vista.findViewById(R.id.tvCompatibilidadAlergenos);
+        TextView tvFiltroAlergenos = vista.findViewById(R.id.tvFiltroAlergenos);
         ImageButton btnFavorito = vista.findViewById(R.id.btnFavorito);
         ImageButton btnReportar = vista.findViewById(R.id.btnReportar);
 
         tvNombre.setText(Traducciones.t(this, restaurante.getNombre()));
         tvHorarioDireccion.setText(Traducciones.horarioDireccion(this, restaurante));
         tvValoracion.setText(restaurante.getEstrellas());
+
+        Set<String> alergenosActivos = AlergenosHelper.getAlergenosActivos(this);
+        int compatibles = AlergenosHelper.contarPlatosAptos(this, restaurante);
+        tvCompatibilidadAlergenos.setText(compatibles == 0
+                ? getString(R.string.compatibilidad_cero)
+                : getResources().getQuantityString(
+                R.plurals.compatibilidad_platos, compatibles, compatibles));
+        tvCompatibilidadAlergenos.setTextColor(ContextCompat.getColor(
+                this, compatibles == 0 ? R.color.rojo_750 : R.color.verde_950));
+        if (alergenosActivos.isEmpty()) {
+            tvFiltroAlergenos.setText(R.string.compatibilidad_sin_filtros);
+        } else {
+            tvFiltroAlergenos.setText(getString(
+                    R.string.compatibilidad_filtro,
+                    AlergenosHelper.resumenAlergenos(alergenosActivos)));
+        }
+
         btnFavorito.setAlpha(FavoritosHelper.esFavorito(this, restaurante.getId()) ? 1f : 0.4f);
 
         btnFavorito.setOnClickListener(new View.OnClickListener() {
@@ -516,16 +542,27 @@ public class InicioActivity extends AppCompatActivity {
         tvPrecioMin.setText(min + "€");
         tvPrecioMax.setText(max + "€");
 
+        Set<String> alergenosActivos = AlergenosHelper.getAlergenosActivos(this);
+
         llPlatosMenu.removeAllViews();
         int mostrados = 0;
         for (Plato plato : restauranteDetalle.getPlatos()) {
-            if (plato.getPrecio() >= min && plato.getPrecio() <= max) {
+            boolean precioCorrecto = plato.getPrecio() >= min && plato.getPrecio() <= max;
+            boolean compatible = AlergenosHelper.esApto(alergenosActivos, plato.getAlergenos());
+
+            if (precioCorrecto && compatible) {
                 llPlatosMenu.addView(crearVistaPlato(plato, llPlatosMenu));
                 mostrados++;
             }
         }
+
         llPlatosMenu.setVisibility(mostrados > 0 ? View.VISIBLE : View.GONE);
         tvMenuVacio.setVisibility(mostrados > 0 ? View.GONE : View.VISIBLE);
+        if (mostrados == 0) {
+            tvMenuVacio.setText(alergenosActivos.isEmpty()
+                    ? R.string.menu_vacio
+                    : R.string.menu_vacio_alergenos);
+        }
     }
 
     private void pintarResenas() {
@@ -543,22 +580,17 @@ public class InicioActivity extends AppCompatActivity {
     }
 
     // Una fila de plato (la usan el menú y la comparación)
-    // Una fila de plato (la usan el menú y la comparación)
     private View crearVistaPlato(Plato plato, LinearLayout padre) {
         View vista = getLayoutInflater().inflate(R.layout.item_plato, padre, false);
         TextView tvPlatoNombre = vista.findViewById(R.id.tvPlatoNombre);
         TextView tvPlatoPrecio = vista.findViewById(R.id.tvPlatoPrecio);
-        ImageView ivAlergeno = vista.findViewById(R.id.ivPlatoAlergeno);
         ImageView ivImagen = vista.findViewById(R.id.ivPlatoImagen);
+        LinearLayout llAlergenos = vista.findViewById(R.id.llPlatoAlergenos);
 
         tvPlatoNombre.setText(Traducciones.t(this, plato.getNombre()));
         tvPlatoPrecio.setText(plato.getPrecio() + " €");
-        if (plato.getIconoAlergeno() != 0) {
-            ivAlergeno.setImageResource(plato.getIconoAlergeno());
-            ivAlergeno.setVisibility(View.VISIBLE);
-        } else {
-            ivAlergeno.setVisibility(View.INVISIBLE);
-        }
+
+        pintarIconosAlergenos(llAlergenos, plato.getAlergenos());
 
         if (plato.getImagen() != 0) {
             ivImagen.setImageResource(plato.getImagen());
@@ -566,8 +598,82 @@ public class InicioActivity extends AppCompatActivity {
         } else {
             ivImagen.setVisibility(View.GONE);
         }
+
         return vista;
     }
+
+    private void pintarIconosAlergenos(LinearLayout contenedor, Set<String> alergenos) {
+        contenedor.removeAllViews();
+
+        if (alergenos == null || alergenos.isEmpty()) {
+            contenedor.setVisibility(View.GONE);
+            return;
+        }
+
+        contenedor.setVisibility(View.VISIBLE);
+        List<String> sinIcono = new ArrayList<>();
+
+        // Usa únicamente los iconos que ya existían en el proyecto.
+        for (String alergenoLista : AlergenosHelper.LISTA) {
+            if (!alergenos.contains(alergenoLista)) {
+                continue;
+            }
+
+            int recursoIcono = iconoAlergenoExistente(alergenoLista);
+
+            if (recursoIcono != 0) {
+                ImageView icono = new ImageView(this);
+                icono.setImageResource(recursoIcono);
+                icono.setContentDescription(alergenoLista);
+                icono.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+
+                int tamano = (int) (18 * getResources().getDisplayMetrics().density);
+                int margen = (int) (4 * getResources().getDisplayMetrics().density);
+
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(tamano, tamano);
+                params.setMarginStart(margen);
+                icono.setLayoutParams(params);
+
+                contenedor.addView(icono);
+            } else {
+                // No inventamos iconos nuevos para alérgenos que no tenían uno.
+                sinIcono.add(alergenoLista);
+            }
+        }
+
+        if (!sinIcono.isEmpty()) {
+            TextView texto = new TextView(this);
+            texto.setText(android.text.TextUtils.join(" · ", sinIcono));
+            texto.setTextSize(11);
+            texto.setTextColor(ContextCompat.getColor(this, R.color.neutral_650));
+
+            int margen = (int) (6 * getResources().getDisplayMetrics().density);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMarginStart(margen);
+            texto.setLayoutParams(params);
+
+            contenedor.addView(texto);
+        }
+    }
+
+    private int iconoAlergenoExistente(String alergeno) {
+        switch (alergeno) {
+            case "Gluten":
+                return R.drawable.ic_gluten;
+            case "Pescado":
+                return R.drawable.ic_pescado;
+            case "Leche":
+                return R.drawable.ic_lacteo;
+            case "Huevos":
+                return R.drawable.ic_huevo;
+            default:
+                return 0;
+        }
+    }
+
     // Diálogo para escribir el comentario
     private void mostrarDialogoResena() {
         int puntuacion = (int) rbNuevaResena.getRating();

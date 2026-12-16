@@ -62,6 +62,7 @@ public class RegistroActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.error_email_existente, Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(this, R.string.registro_ok, Toast.LENGTH_SHORT).show();
+            UsuariosHelper.iniciarSesion(this, email);
             Intent intent = new Intent(RegistroActivity.this, AlergenosActivity.class);
             intent.putExtra("modo", "REGISTRO");
             intent.putExtra("email", email);

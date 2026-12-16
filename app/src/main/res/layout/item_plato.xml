@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="34dp"
+    android:layout_height="wrap_content"
+    android:minHeight="42dp"
     android:layout_marginTop="8dp"
     android:background="@drawable/bg_plato"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="12dp">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="4dp">
 
     <ImageView
         android:id="@+id/ivPlatoImagen"
@@ -37,11 +39,18 @@
         android:textColor="@color/neutral_650"
         android:textSize="14sp" />
 
-    <ImageView
-        android:id="@+id/ivPlatoAlergeno"
-        android:layout_width="15dp"
-        android:layout_height="15dp"
+    <HorizontalScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:contentDescription="@null"
-        android:src="@drawable/ic_pescado" />
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/llPlatoAlergenos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
 </LinearLayout>

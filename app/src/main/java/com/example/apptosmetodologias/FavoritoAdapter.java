@@ -45,6 +45,12 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.ViewHo
         holder.tvFavHorario.setText(restaurante.getHorario());
         holder.tvFavDias.setText(Traducciones.t(holder.itemView.getContext(), restaurante.getDias()));
 
+        int compatibles = AlergenosHelper.contarPlatosAptos(context, restaurante);
+        holder.tvFavCompatibilidad.setText(compatibles == 0
+                ? context.getString(R.string.compatibilidad_cero)
+                : context.getResources().getQuantityString(
+                R.plurals.compatibilidad_platos, compatibles, compatibles));
+
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -66,7 +72,7 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.ViewHo
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvFavNombre, tvFavValoracion, tvFavHorario, tvFavDias;
+        TextView tvFavNombre, tvFavValoracion, tvFavHorario, tvFavDias, tvFavCompatibilidad;
         ImageButton btnEliminar;
 
         public ViewHolder(@NonNull View itemView) {
@@ -75,6 +81,7 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.ViewHo
             tvFavValoracion = itemView.findViewById(R.id.tvFavValoracion);
             tvFavHorario = itemView.findViewById(R.id.tvFavHorario);
             tvFavDias = itemView.findViewById(R.id.tvFavDias);
+            tvFavCompatibilidad = itemView.findViewById(R.id.tvFavCompatibilidad);
             btnEliminar = itemView.findViewById(R.id.btnEliminar);
         }
     }

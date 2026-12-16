@@ -76,4 +76,34 @@ public class AlergenosHelper {
         for (String a : contiene) if (evitar.contains(a)) return false;
         return true;
     }
+
+    // ---------- Filtro usado por las tarjetas y fichas de restaurante ----------
+    public static Set<String> getAlergenosActivos(Context c) {
+        return getTodosLosAlergenos(c, UsuariosHelper.getSesionEmail(c));
+    }
+
+    public static boolean esPlatoApto(Context c, Plato plato) {
+        return esApto(getAlergenosActivos(c), plato.getAlergenos());
+    }
+
+    public static int contarPlatosAptos(Context c, Restaurante restaurante) {
+        int total = 0;
+        Set<String> evitar = getAlergenosActivos(c);
+        for (Plato plato : restaurante.getPlatos()) {
+            if (esApto(evitar, plato.getAlergenos())) total++;
+        }
+        return total;
+    }
+
+    public static String resumenAlergenos(Set<String> alergenos) {
+        if (alergenos == null || alergenos.isEmpty()) return "";
+
+        StringBuilder texto = new StringBuilder();
+        for (String alergeno : LISTA) {
+            if (!alergenos.contains(alergeno)) continue;
+            if (texto.length() > 0) texto.append(" · ");
+            texto.append(alergeno);
+        }
+        return texto.toString();
+    }
 }

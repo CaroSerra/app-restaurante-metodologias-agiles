@@ -67,12 +67,19 @@ public class MainActivity extends AppCompatActivity {
                         if (esNueva) {
                             UsuariosHelper.registrar(MainActivity.this,
                                     nombre, apellido, email, null, "google");
+                            UsuariosHelper.iniciarSesion(MainActivity.this, email);
                             Toast.makeText(MainActivity.this, R.string.registro_ok,
                                     Toast.LENGTH_SHORT).show();
-                            // TODO: si es nueva, ir a AlergenosActivity cuando esté hecha
+
+                            Intent intent = new Intent(MainActivity.this, AlergenosActivity.class);
+                            intent.putExtra("modo", "REGISTRO");
+                            intent.putExtra("email", email);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            UsuariosHelper.iniciarSesion(MainActivity.this, email);
+                            irAInicio();
                         }
-                        UsuariosHelper.iniciarSesion(MainActivity.this, email);
-                        irAInicio();
                     }
 
                     @Override

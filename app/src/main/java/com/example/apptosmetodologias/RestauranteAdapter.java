@@ -10,10 +10,12 @@ import android.widget.Toast;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.ViewHolder> {
 
@@ -61,13 +63,31 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
         holder.tvHorarioDireccion.setText(Traducciones.horarioDireccion(holder.itemView.getContext(), restaurante));
         holder.tvValoracion.setText(restaurante.getEstrellas());
 
-        // Fotos: portada + primeros platos que tengan imagen
+        Set<String> alergenosActivos = AlergenosHelper.getAlergenosActivos(context);
+        int compatibles = AlergenosHelper.contarPlatosAptos(context, restaurante);
+        holder.tvCompatibilidadAlergenos.setText(compatibles == 0
+                ? context.getString(R.string.compatibilidad_cero)
+                : context.getResources().getQuantityString(
+                R.plurals.compatibilidad_platos, compatibles, compatibles));
+        holder.tvCompatibilidadAlergenos.setTextColor(ContextCompat.getColor(
+                context, compatibles == 0 ? R.color.rojo_750 : R.color.verde_950));
+
+        if (alergenosActivos.isEmpty()) {
+            holder.tvFiltroAlergenos.setText(R.string.compatibilidad_sin_filtros);
+        } else {
+            holder.tvFiltroAlergenos.setText(context.getString(
+                    R.string.compatibilidad_filtro,
+                    AlergenosHelper.resumenAlergenos(alergenosActivos)));
+        }
+
+        // Fotos: portada + primeros platos compatibles que tengan imagen
         List<Integer> fotos = new ArrayList<>();
         if (restaurante.getPortada() != 0) {
             fotos.add(restaurante.getPortada());
         }
         for (Plato p : restaurante.getPlatos()) {
-            if (p.getImagen() != 0 && fotos.size() < 3) {
+            if (AlergenosHelper.esPlatoApto(context, p)
+                    && p.getImagen() != 0 && fotos.size() < 3) {
                 fotos.add(p.getImagen());
             }
         }
@@ -137,6 +157,7 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvNombre, tvHorarioDireccion, tvValoracion;
+        TextView tvCompatibilidadAlergenos, tvFiltroAlergenos;
         ImageButton btnReportar, btnFavorito;
         ImageView ivFoto1, ivFoto2, ivFoto3;
 
@@ -145,6 +166,8 @@ public class RestauranteAdapter extends RecyclerView.Adapter<RestauranteAdapter.
             tvNombre = itemView.findViewById(R.id.tvNombre);
             tvHorarioDireccion = itemView.findViewById(R.id.tvHorarioDireccion);
             tvValoracion = itemView.findViewById(R.id.tvValoracion);
+            tvCompatibilidadAlergenos = itemView.findViewById(R.id.tvCompatibilidadAlergenos);
+            tvFiltroAlergenos = itemView.findViewById(R.id.tvFiltroAlergenos);
             btnReportar = itemView.findViewById(R.id.btnReportar);
             btnFavorito = itemView.findViewById(R.id.btnFavorito);
             ivFoto1 = itemView.findViewById(R.id.ivFoto1);

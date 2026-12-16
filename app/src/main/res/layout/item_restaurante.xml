@@ -75,6 +75,35 @@
             android:src="@drawable/ic_favoritos_add" />
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/boxCompatibilidadAlergenos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_compatibilidad_alergenos"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp">
+
+        <TextView
+            android:id="@+id/tvCompatibilidadAlergenos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/verde_950"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvFiltroAlergenos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/neutral_650"
+            android:textSize="11sp" />
+    </LinearLayout>
+
     <!-- Fotos (provisional: recuadros grises) -->
     <HorizontalScrollView
         android:layout_width="match_parent"
