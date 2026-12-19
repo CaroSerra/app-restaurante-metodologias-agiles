@@ -15,7 +15,7 @@ App Android para encontrar restaurantes adaptados a personas con alergias o into
 
 El APK está disponible en este enlace de Google Drive:
 
-[Descargar APK] https://drive.google.com/file/d/1iU-6Rd1zN8pX_3oTk7uC13IOBRSJtqLw/view?usp=drive_link
+[Descargar APK] [https://drive.google.com/file/d/1iU-6Rd1zN8pX_3oTk7uC13IOBRSJtqLw/view?usp=drive_link](https://drive.google.com/file/d/1jQqknXzHB8AcKZC3NApCqORRASphBnvo/view?usp=sharing)
 
 Para instalarlo, descarga el archivo en tu móvil Android y permite la instalación desde orígenes desconocidos si el sistema lo solicita.
 
