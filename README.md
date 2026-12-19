@@ -1,40 +1,25 @@
-# Instalación de la app mediante APK
+# App Restaurantes
 
-## Requisitos
+App Android para encontrar restaurantes adaptados a personas con alergias o intolerancias alimentarias. Permite indicar tus alérgenos (y los de las personas que te acompañan), explorar restaurantes en un mapa, consultar su menú y reseñas, compararlos y guardar tus favoritos.
 
-- Dispositivo Android
-- Permitir la instalación de aplicaciones de origen desconocido.
+## Funcionalidades
 
-## Pasos
+- Registro e inicio de sesión
+- Selección de alérgenos y de número de personas
+- Mapa de restaurantes
+- Detalle del restaurante con pestañas de Menú y Reseñas
+- Comparación de dos restaurantes
+- Lista de favoritos
 
-1. **Descarga el APK**
-   Descarga el archivo `.apk` del siguiente enlace `https://drive.google.com/file/d/1iU-6Rd1zN8pX_3oTk7uC13IOBRSJtqLw/view?usp=drive_link`
+## Descarga del APK
 
-2. **Pásalo al móvil** (si lo descargaste en el ordenador)
-   Cópialo por cable USB, Bluetooth, correo o almacenamiento en la nube.
+El APK está disponible en este enlace de Google Drive:
 
-3. **Permite instalar apps desconocidas**
-   - Al abrir el APK, el sistema te pedirá permiso para el navegador o gestor de archivos que estés usando. Pulsa **Ajustes** y activa **Permitir desde esta fuente**.
-   - Android 7 o inferior: **Ajustes → Seguridad → Orígenes desconocidos**.
+[Descargar APK] https://drive.google.com/file/d/1iU-6Rd1zN8pX_3oTk7uC13IOBRSJtqLw/view?usp=drive_link
 
-4. **Instala la app**
-   Abre el archivo `.apk` desde el gestor de archivos o desde Descargas y pulsa **Instalar**.
+Para instalarlo, descarga el archivo en tu móvil Android y permite la instalación desde orígenes desconocidos si el sistema lo solicita.
 
-5. **Ábrela**
-   Pulsa **Abrir** o busca el icono de la app en tu menú de aplicaciones.
+## Tecnologías
 
-## Solución de problemas
-
-- **"App no instalada"**: desinstala cualquier versión anterior de la app y vuelve a intentarlo.
-- **"Archivo dañado" o "Análisis del paquete fallido"**: vuelve a descargar el APK, puede haberse cortado la descarga.
-- **Play Protect muestra un aviso**: es normal en apps que no vienen de Google Play; pulsa **Instalar de todos modos**.
-
-## Compilar el APK desde el código
-
-```bash
-git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
-./gradlew assembleDebug
-```
-
-El APK se genera en `app/build/outputs/apk/debug/app-debug.apk`.
+- Android Studio (Java)
+- Diseño Hi-Fi en Figma
